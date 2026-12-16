@@ -1,3 +1,16 @@
+# Crowdin config for the ngoloc2k4/umihi-music fork.
+#
+# IMPORTANT: project_id below still points at the UPSTREAM project
+# (878334). Before enabling the sync workflow, create the fork's own
+# Crowdin project and replace it (or pass CROWDIN_PROJECT_ID secret,
+# which the workflow uses instead). In the Crowdin project settings:
+#   - Do NOT export untranslated strings (otherwise locales look
+#     complete while still containing English fallback text).
+#   - Map legacy Android codes to modern ones when creating languages:
+#     Indonesian id (folder values-in-rID), Hebrew he (values-iw-rIL),
+#     Norwegian Bokmal nb (values-no-rNO); rename folders in the same PR.
+# Source strings live in values/strings.xml; count strings use
+# <plurals>, so translators get one/other/few/many forms per language.
 project_id: "878334"
 base_url: "https://api.crowdin.com"
 

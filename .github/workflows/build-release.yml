@@ -1,205 +1,175 @@
+# Phat hanh cho fork ngoloc2k4/umihi-music (xem docs/RELEASING.md).
+#   push main        -> beta prerelease (tag "beta", cap nhat lien tuc)
+#   push tag vX.Y.Z  -> stable release (standalone + store APK)
+#   workflow_dispatch-> chon channel beta/stable de build thu
+# APK duoc ky bang key cua fork qua secrets:
+#   SIGNING_KEY (base64 keystore), KEY_STORE_PASSWORD, ALIAS, KEY_PASSWORD
 name: Build the android APK
+
 permissions:
   contents: read
+
 on:
   push:
     branches:
       - main
-      - prod
-
+    tags:
+      - "v*"
   workflow_dispatch:
     inputs:
-      build_type:
-        description: "Which build type to use for the APK"
+      channel:
+        description: "Release channel"
         required: true
-        default: "release"
+        default: "beta"
         type: choice
         options:
-          - release
-          - debug
-          - diagnostic
+          - beta
+          - stable
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
-  MAIN_PROJECT_MODULE: app
   APK_FILE_NAME: UmihiMusic
   STORE_FILE: release-key.jks
-  BETA_TAG: beta
 
 jobs:
-  build-android-apk:
+  build:
     permissions:
-      packages: write
       contents: write
     runs-on: ubuntu-latest
-
+    timeout-minutes: 45
+    outputs:
+      channel: ${{ steps.meta.outputs.channel }}
+      version: ${{ steps.meta.outputs.version }}
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set Up JDK
+      - name: Resolve channel and version
+        id: meta
+        run: |
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            channel=stable
+          elif [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            channel="${{ inputs.channel }}"
+          else
+            channel=beta
+          fi
+          version=$(grep -oP 'val\s+appVersionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          if [[ "${{ github.ref_type }}" == "tag" && "v$version" != "${{ github.ref_name }}" ]]; then
+            echo "::error::Tag ${{ github.ref_name }} does not match appVersionName $version. Bump appVersionName first."
+            exit 1
+          fi
+          # versionCode tang don dieu theo run number de ban sau luon
+          # cai de len ban truoc, ke ca chuyen beta -> stable.
+          base=$(echo "$version" | awk -F. '{print $1*10000 + $2*100 + $3}')
+          code=$((base + ${{ github.run_number }}))
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version_code=$code" >> "$GITHUB_OUTPUT"
+          echo "Channel: $channel, version: $version, versionCode: $code"
+
+      - name: Set up JDK 21
         uses: actions/setup-java@v6
         with:
-          distribution: "temurin"
+          distribution: temurin
           java-version: 21
-          cache: "gradle"
+          cache: gradle
 
       - name: Change wrapper permissions
         run: chmod +x ./gradlew
 
-      - name: Set up Keystore
-        run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > ${{env.MAIN_PROJECT_MODULE}}/${{ env.STORE_FILE }}
+      - name: Set up keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.SIGNING_KEY }}
-
-      - name: Create keystore.properties file
         run: |
-          echo "storeFile=${{ env.STORE_FILE }}" > keystore.properties
-          echo "storePassword=${{ secrets.KEY_STORE_PASSWORD }}" >> keystore.properties
-          echo "keyAlias=${{ secrets.ALIAS }}" >> keystore.properties
-          echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> keystore.properties
-
-      # - name: Run tests
-      #   run: ./gradlew test
+          if [[ -z "$KEYSTORE_BASE64" ]]; then
+            echo "::error::Missing SIGNING_KEY secret. See docs/RELEASING.md."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "app/${{ env.STORE_FILE }}"
+          {
+            echo "storeFile=${{ env.STORE_FILE }}"
+            echo "storePassword=${{ secrets.KEY_STORE_PASSWORD }}"
+            echo "keyAlias=${{ secrets.ALIAS }}"
+            echo "keyPassword=${{ secrets.KEY_PASSWORD }}"
+          } > keystore.properties
 
       - name: Build APKs
-        env:
-          build_type: ${{ inputs.build_type || 'release' }}
         run: |
-          case "$build_type" in
-            debug)
-              GRADLE_VARIANT="Debug"
-              ;;
-            diagnostic)
-              GRADLE_VARIANT="Diagnostic"
-              ;;
-            *)
-              GRADLE_VARIANT="Release"
-              ;;
-          esac
-
-          if [[ "${{ github.ref_name }}" == "prod" ]]; then
-            ./gradlew \
-              assembleStandalone${GRADLE_VARIANT} \
-              assembleStore${GRADLE_VARIANT} \
+          if [[ "${{ steps.meta.outputs.channel }}" == "stable" ]]; then
+            ./gradlew assembleStandaloneRelease assembleStoreRelease \
               -Pbeta=false \
+              -PversionCodeOverride=${{ steps.meta.outputs.version_code }} \
               -PgitHash=${{ github.sha }}
           else
-            ./gradlew \
-              assembleStandalone${GRADLE_VARIANT} \
+            ./gradlew assembleStandaloneRelease \
               -Pbeta=true \
+              -PbetaBuild=${{ github.run_number }} \
+              -PversionCodeOverride=${{ steps.meta.outputs.version_code }} \
               -PgitHash=${{ github.sha }}
           fi
 
-      - name: Collect APKs
-        env:
-          build_type: ${{ inputs.build_type || 'release' }}
+      - name: Collect APKs and checksums
         run: |
           mkdir -p release-apks
-
-          cp app/build/outputs/apk/standalone/$build_type/${{env.APK_FILE_NAME}}.apk \
-            release-apks/${{env.APK_FILE_NAME}}.apk
-
-          if [[ "${{ github.ref_name }}" == "prod" ]]; then
-            cp app/build/outputs/apk/store/$build_type/${{env.APK_FILE_NAME}}-store.apk \
-              release-apks/${{env.APK_FILE_NAME}}-store.apk
+          cp app/build/outputs/apk/standalone/release/${{ env.APK_FILE_NAME }}.apk \
+            release-apks/${{ env.APK_FILE_NAME }}.apk
+          if [[ "${{ steps.meta.outputs.channel }}" == "stable" ]]; then
+            cp app/build/outputs/apk/store/release/${{ env.APK_FILE_NAME }}-store.apk \
+              release-apks/${{ env.APK_FILE_NAME }}-store.apk
           fi
+          cd release-apks && sha256sum ./*.apk > SHA256SUMS.txt && cat SHA256SUMS.txt
 
-      - name: Upload APK Artifacts
+      - name: Upload APK artifacts
         uses: actions/upload-artifact@v7
         with:
           name: apk-files
           path: release-apks/
-          overwrite: true
           if-no-files-found: error
-  update-beta-prerelease:
+          retention-days: 14
+
+  publish-beta:
     permissions:
-      packages: write
       contents: write
-    if: github.ref_name != 'prod' && (github.event_name != 'workflow_dispatch' || inputs.build_type == 'release')
-    needs:
-      - build-android-apk
+    if: needs.build.outputs.channel == 'beta' && github.event_name != 'workflow_dispatch'
+    needs: build
     runs-on: ubuntu-latest
-    name: Update the beta GitHub release
     steps:
-      - uses: actions/checkout@v7
-
-      - name: Download artifacts
-        uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8
         with:
+          name: apk-files
           path: ./artifacts
-
-      - name: Delete Old Beta Release
-        run: gh release delete ${{ env.BETA_TAG }} --cleanup-tag -y || true
+      - name: Update beta prerelease
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Create new Beta release
-        uses: ncipollo/release-action@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag: ${{ env.BETA_TAG }}
-          name: Beta
-          artifacts: ./artifacts/**/*.apk
-          allowUpdates: true
-          removeArtifacts: true
-          generateReleaseNotes: false
-          body: ${{ github.event.head_commit.message }}
-          makeLatest: false
-          prerelease: true
-          draft: false
-          commit: ${{ github.sha }}
-
-  publish-github-release:
-    permissions:
-      packages: write
-      contents: write
-    if: github.ref_name == 'prod' && (github.event_name != 'workflow_dispatch' || inputs.build_type == 'release')
-    needs:
-      - build-android-apk
-    runs-on: ubuntu-latest
-    name: Publish the GitHub release
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Download artifacts
-        uses: actions/download-artifact@v8
-        with:
-          path: ./artifacts
-      - name: Extract version
-        id: get_version
+          GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(grep -oP 'val\s+appVersionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          gh release delete beta --repo "${{ github.repository }}" --cleanup-tag -y || true
+          gh release create beta ./artifacts/* \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "Beta ${{ needs.build.outputs.version }}-beta.${{ github.run_number }}" \
+            --notes "Rolling beta build from main (${{ github.sha }}). Signed with the fork release key; it cannot install over the upstream build. Verify downloads with SHA256SUMS.txt." \
+            --prerelease
 
-          echo "version=$version"
-          echo "version=$version" >> $GITHUB_OUTPUT
-
-      - name: Create a Release
-        uses: ncipollo/release-action@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  publish-stable:
+    permissions:
+      contents: write
+    if: needs.build.outputs.channel == 'stable' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
         with:
-          tag: v${{ steps.get_version.outputs.version }}
-          commit: prod
-          artifacts: ./artifacts/**/*.apk
-          generateReleaseNotes: false
-          draft: true
-          body: |
-            ## Release v${{ steps.get_version.outputs.version }}
-
-            ### Features
-            -
-
-            ### Bug fixes
-            -
-
-            ### Full Changelog
-            https://github.com/ilianoKokoro/umihi-music/compare/v${{ steps.get_version.outputs.version }}...v${{ steps.get_version.outputs.version }}
-
-            ## FAQ
-            ### What is the difference between the normal APK and the `store` apk and which one should I download ?
-            _The `store` version is the app version that is hosted on `F-droid` and has the updater removed. If you download the app directly from GitHub, download the normal version._
+          name: apk-files
+          path: ./artifacts
+      - name: Create stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" ./artifacts/* \
+            --repo "${{ github.repository }}" \
+            --title "Umihi Music ${{ github.ref_name }}" \
+            --generate-notes \
+            --notes "Signed with the fork release key; it cannot install over the upstream build. The store APK has the in-app updater removed. Verify downloads with SHA256SUMS.txt."

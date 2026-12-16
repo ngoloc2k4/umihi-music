@@ -3,9 +3,20 @@ import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
 import java.io.FileInputStream
 import java.util.Properties
 
+// Single source of truth for the version. Bump this for every release;
+// versionCode is derived from it, never edited by hand.
+// Scheme (see docs/RELEASING.md):
+//   versionName  MAJOR.MINOR.PATCH, beta builds append -beta.<build>
+//   versionCode  MAJOR*10000 + MINOR*100 + PATCH locally; CI passes
+//                -PversionCodeOverride=<base + run number> so every
+//                published beta/stable build updates over the previous one.
 val appVersionName = "1.17.0"
 
-val appVersionCode = 11700
+val versionParts = appVersionName.split(".").map { it.toInt() }
+val baseVersionCode = versionParts[0] * 10000 + versionParts[1] * 100 + versionParts[2]
+val betaBuild: Int = (project.findProperty("betaBuild") as String?)?.toIntOrNull() ?: 0
+val appVersionCode: Int =
+    (project.findProperty("versionCodeOverride") as String?)?.toIntOrNull() ?: baseVersionCode
 
 
 val beta: Boolean = (project.findProperty("beta") as String?)?.toBoolean() ?: true
@@ -43,7 +54,7 @@ android {
         minSdk = 24
         targetSdk = 37
         versionCode = appVersionCode
-        versionName = "${appVersionName}${if (beta) "-beta" else ""}"
+        versionName = appVersionName + if (beta) "-beta" + if (betaBuild > 0) ".$betaBuild" else "" else ""
 
         buildConfigField("boolean", "IS_BETA", "$beta")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

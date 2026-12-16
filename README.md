@@ -1,10 +1,20 @@
-[![Latest release](https://img.shields.io/github/v/release/ilianoKokoro/umihi-music?style=for-the-badge)](https://github.com/ilianoKokoro/umihi-music/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/ilianoKokoro/umihi-music/total?style=for-the-badge&color=E53935)](https://github.com/ilianoKokoro/umihi-music/releases/latest)
-[![RB Status](https://shields.rbtlog.dev/simple/ca.ilianokokoro.umihi.music?style=for-the-badge)](https://github.com/ilianoKokoro/umihi-music/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/ngoloc2k4/umihi-music?style=for-the-badge)](https://github.com/ngoloc2k4/umihi-music/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ngoloc2k4/umihi-music/total?style=for-the-badge&color=E53935)](https://github.com/ngoloc2k4/umihi-music/releases/latest)
+[![RB Status](https://shields.rbtlog.dev/simple/ca.ilianokokoro.umihi.music?style=for-the-badge)](https://github.com/ngoloc2k4/umihi-music/releases/latest)
 [![Discord Server](https://dcbadge.limes.pink/api/server/https://discord.gg/mSPeHS5cF6)](https://discord.gg/mSPeHS5cF6)
 [![Crowdin](https://img.shields.io/badge/Crowdin-translate%20project-2E3340?style=for-the-badge&logo=crowdin)](https://crowdin.com/project/umihi-music)
 
 # Umihi Music
+
+> **Fork notice:** this is the `ngoloc2k4` fork of
+> [ilianoKokoro/umihi-music](https://github.com/ilianoKokoro/umihi-music),
+> focused on a richer home dashboard and country/theme recommendations.
+> Fork builds are signed with the fork's own key, so they cannot
+> install over upstream builds; uninstall the upstream app first.
+> Beta builds publish from `main`, stable releases are `vX.Y.Z` tags;
+> see [docs/RELEASING.md](docs/RELEASING.md). F-Droid/IzzyOnDroid badges
+> below still point at the upstream app.
+
 
 <img src="https://raw.githubusercontent.com/ilianoKokoro/umihi-music/refs/heads/main/app/src/main/res/mipmap-xxxhdpi/icon_round.webp" height="72">
 
@@ -25,7 +35,7 @@ effortlessly.
   <tbody>
      <tr>
       <td align="center" colspan="2">
-        <a href="https://github.com/ilianoKokoro/umihi-music/releases/latest">
+        <a href="https://github.com/ngoloc2k4/umihi-music/releases/latest">
           <img src="https://i.postimg.cc/sxWv2J29/badge-github.png" height="70" alt="Get Umihi Music on GitHub">
         </a>
       </td>
@@ -44,7 +54,7 @@ effortlessly.
     </tr>
     <tr>
       <td align="center">
-        <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ilianoKokoro/umihi-music/">
+        <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ngoloc2k4/umihi-music/">
           <img src="https://i.postimg.cc/X7JRYDCT/badge-obtainium.png" height="50" alt="Get Umihi Music on Obtainium">
         </a>
       </td>

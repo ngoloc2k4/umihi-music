@@ -1,13 +1,17 @@
 # Security Policy
 
-## Supported Versions
-Only the **latest released version** and the **latest beta build** of the app are supported for security updates.  
-Please test any reported vulnerability on one of these two versions before submitting your report.
+## Supported versions
 
-## Reporting a Vulnerability
-If you discover a security vulnerability, please send your report to:  
-<iliano101v3@gmail.com>
+Only the **latest stable release** and the **latest beta build** of
+this fork are supported for security updates. Please reproduce any
+report on one of those before submitting.
 
-I will respond as soon as possible after receiving your message.
+## Reporting a vulnerability
 
-> ⚠️ This is a completely free project, so I am unable to offer bug bounties at this time.
+Use GitHub private vulnerability reporting on this repository:
+<https://github.com/ngoloc2k4/umihi-music/security/advisories/new>
+
+Please do not open a public issue for security problems, and do not
+send reports to the upstream maintainer for fork-specific builds.
+
+This is a free personal project; there is no bug bounty.
