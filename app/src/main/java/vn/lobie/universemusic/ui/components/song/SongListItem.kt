@@ -1,0 +1,149 @@
+package vn.lobie.universemusic.ui.components.song
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import vn.lobie.universemusic.R
+import vn.lobie.universemusic.core.Constants
+import vn.lobie.universemusic.models.Song
+import vn.lobie.universemusic.ui.components.SquareImage
+import vn.lobie.universemusic.ui.components.materialu.dropdown.DropdownItem
+import vn.lobie.universemusic.ui.components.materialu.dropdown.MaterialUDropdown
+import vn.lobie.universemusic.ui.icons.file_download_off
+import vn.lobie.universemusic.ui.icons.more_vert
+import vn.lobie.universemusic.ui.icons.play_circle_outline
+import vn.lobie.universemusic.ui.icons.playlist_add
+import vn.lobie.universemusic.ui.icons.playlist_play
+import vn.lobie.universemusic.ui.icons.playlist_remove
+import vn.lobie.universemusic.ui.icons.radio
+import vn.lobie.universemusic.ui.icons.download as downloadIcon
+
+@Composable
+fun SongListItem(
+    song: Song,
+    onPress: () -> Unit,
+    playNext: () -> Unit,
+    addToQueue: () -> Unit,
+    modifier: Modifier = Modifier,
+    download: (() -> Unit)? = null,
+    deleteDownload: (() -> Unit)? = null,
+    addToPlaylist: (() -> Unit)? = null,
+    removeFromPlaylist: (() -> Unit)? = null,
+    isCurrentSong: Boolean = false,
+    startMix: () -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    ListItem(
+        onClick = onPress,
+        enabled = song.isAvailable,
+        onLongClick = { expanded = true },
+        contentPadding = Constants.Ui.SongItems.PADDING,
+        modifier = modifier
+            .height(Constants.Ui.SongItems.ITEM_HEIGHT)
+            .clip(
+                Constants.Ui.SongItems.CORNER_RADIUS
+            ),
+        leadingContent = {
+            Box(
+                modifier = Modifier
+                    .size(Constants.Ui.SongItems.IMAGE_SIZE)
+                    .aspectRatio(1f)
+            ) {
+                SquareImage(
+                    uri = song.thumbnailPath ?: song.thumbnailHref,
+                    modifier = Modifier.matchParentSize()
+                )
+            }
+        },
+        trailingContent = {
+            IconButton(onClick = { expanded = true }) {
+                Icon(
+                    more_vert,
+                    contentDescription = stringResource(R.string.more)
+                )
+            }
+            MaterialUDropdown(
+                expanded = expanded,
+                onDismissRequest = { expanded = false },
+                items = listOf(
+                    DropdownItem(
+                        icon = play_circle_outline,
+                        text = stringResource(R.string.play_next),
+                        onClick = playNext,
+                    ),
+                    DropdownItem(
+                        icon = playlist_play,
+                        text = stringResource(R.string.add_to_queue),
+                        onClick = addToQueue,
+                    ),
+                    DropdownItem(
+                        icon = radio,
+                        text = stringResource(R.string.mix_start),
+                        onClick = startMix,
+                    ),
+                    DropdownItem(
+                        icon = playlist_add,
+                        text = stringResource(R.string.add_to_playlist),
+                        onClick = { addToPlaylist?.invoke() },
+                        visible = addToPlaylist != null,
+                    ),
+                    DropdownItem(
+                        icon = playlist_remove,
+                        text = stringResource(R.string.remove_from_playlist),
+                        onClick = { removeFromPlaylist?.invoke() },
+                        visible = removeFromPlaylist != null,
+                    ),
+                    DropdownItem(
+                        icon = downloadIcon,
+                        text = stringResource(R.string.download),
+                        onClick = { download?.invoke() },
+                        visible = download != null && !song.downloaded,
+                    ),
+                    DropdownItem(
+                        icon = file_download_off,
+                        text = stringResource(R.string.remove_download),
+                        onClick = { deleteDownload?.invoke() },
+                        visible = deleteDownload != null && song.downloaded,
+                    ),
+                ),
+            )
+        },
+        supportingContent = {
+            SongSubtitle(song)
+        },
+        colors = if (isCurrentSong) {
+            ListItemDefaults.colors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+            )
+        } else {
+            ListItemDefaults.colors()
+        },
+        verticalAlignment = Alignment.CenterVertically,
+        content = {
+            Text(
+                text = song.title,
+                maxLines = 2,
+                lineHeight = Constants.Ui.SongItems.TITLE_LINE_HEIGHT,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
+    )
+}

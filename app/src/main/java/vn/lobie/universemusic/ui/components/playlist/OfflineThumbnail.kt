@@ -1,0 +1,29 @@
+package vn.lobie.universemusic.ui.components.playlist
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import vn.lobie.universemusic.ui.icons.download
+
+@Composable
+fun OfflineThumbnail(
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .aspectRatio(1f),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = download,
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(0.7f)
+        )
+    }
+}

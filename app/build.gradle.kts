@@ -39,7 +39,7 @@ kotlinExtension.jvmToolchain {
 }
 
 android {
-    namespace = "ca.ilianokokoro.umihi.music"
+    namespace = "vn.lobie.universemusic"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -50,7 +50,7 @@ android {
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "ca.ilianokokoro.umihi.music"
+        applicationId = "vn.lobie.universemusic"
         minSdk = 24
         targetSdk = 37
         versionCode = appVersionCode
@@ -174,9 +174,9 @@ androidComponents {
             val flavor = variant.flavorName
             output.outputFileName.set(
                 when (flavor) {
-                    "standalone" -> "UmihiMusic.apk"
-                    "store" -> "UmihiMusic-store.apk"
-                    else -> "UmihiMusic-$flavor.apk"
+                    "standalone" -> "UniverseMusic.apk"
+                    "store" -> "UniverseMusic-store.apk"
+                    else -> "UniverseMusic-$flavor.apk"
                 }
             )
         }

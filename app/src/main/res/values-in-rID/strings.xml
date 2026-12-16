@@ -19,7 +19,7 @@
     <string name="error_screen_title">Terjadi eror</string>
     <string name="restart_application">Mulai Ulang Aplikasi</string>
     <string name="error_details">Detail Eror</string>
-    <string name="user_error_request">Mohon laporkan crash ini dengan membuat issue di GitHub atau melaporkannya di dalam Discord Umihi Music.\nPastikan bahwa log crash dari tombol \'Detail Eror\' terlampir dalam laporan.</string>
+    <string name="user_error_request">Mohon laporkan crash ini dengan membuat issue di GitHub atau melaporkannya di dalam Discord Universe Music.\nPastikan bahwa log crash dari tombol \'Detail Eror\' terlampir dalam laporan.</string>
     <string name="close">Tutup</string>
     <string name="collapse_player">Perkecil pemutar</string>
     <string name="copy_logs">Salin log</string>
@@ -210,6 +210,6 @@
     <string name="discord_setting_item_title">Join komunitas Discord</string>
     <string name="discord_setting_item_subtitle">Chat dengan komunitas dan dapat bantuan</string>
     <string name="github_setting_item_title">Repository GitHub</string>
-    <string name="github_setting_item_subtitle">Lihat kode sumber, laporkan masalah, dan berikan bintang kepada repository jika anda menikmati Umihi Music</string>
+    <string name="github_setting_item_subtitle">Lihat kode sumber, laporkan masalah, dan berikan bintang kepada repository jika anda menikmati Universe Music</string>
     <string name="song_unavailable_message">Lagu tidak tersedia</string>
 </resources>

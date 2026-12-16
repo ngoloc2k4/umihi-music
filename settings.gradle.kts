@@ -26,5 +26,5 @@ dependencyResolutionManagement {
 
 }
 
-rootProject.name = "Umihi Music"
+rootProject.name = "Universe Music"
 include(":app")

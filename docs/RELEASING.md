@@ -1,4 +1,4 @@
-# Releasing Umihi Music (ngoloc2k4 fork)
+# Releasing Universe Music (ngoloc2k4 fork)
 
 ## Version scheme
 
@@ -34,7 +34,7 @@ no longer part of the release flow.
 ## Signing key
 
 Releases are signed with the fork's own key (generated 16/12/2026,
-RSA 4096, alias `umihi-music`, valid until 2054, SHA-256 fingerprint
+RSA 4096, alias `universe-music`, valid until 2054, SHA-256 fingerprint
 `FC:AC:57:80:44:45:2D:09:92:1D:6F:09:24:98:22:AC:75:E3:62:45:E7:E1:EB:24:89:E8:DD:B6:74:C0:E8:1B`).
 
 Consequences to remember:

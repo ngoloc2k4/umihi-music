@@ -3,7 +3,7 @@ name: Bug report
 about: Create a report for an issue you encountered with the app
 title: "[BUG]"
 labels: bug
-assignees: ilianoKokoro
+assignees: ngoloc2k4
 
 ---
 

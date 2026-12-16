@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  APK_FILE_NAME: UmihiMusic
+  APK_FILE_NAME: UniverseMusic
   STORE_FILE: release-key.jks
 
 jobs:
@@ -170,6 +170,6 @@ jobs:
         run: |
           gh release create "${{ github.ref_name }}" ./artifacts/* \
             --repo "${{ github.repository }}" \
-            --title "Umihi Music ${{ github.ref_name }}" \
+            --title "Universe Music ${{ github.ref_name }}" \
             --generate-notes \
             --notes "Signed with the fork release key; it cannot install over the upstream build. The store APK has the in-app updater removed. Verify downloads with SHA256SUMS.txt."
