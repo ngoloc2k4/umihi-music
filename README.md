@@ -1,5 +1,5 @@
-[![Latest release](https://img.shields.io/github/v/release/ngoloc2k4/umihi-music?style=for-the-badge)](https://github.com/ngoloc2k4/umihi-music/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/ngoloc2k4/umihi-music/total?style=for-the-badge&color=E53935)](https://github.com/ngoloc2k4/umihi-music/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/ngoloc2k4/universe-music?style=for-the-badge)](https://github.com/ngoloc2k4/universe-music/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ngoloc2k4/universe-music/total?style=for-the-badge&color=E53935)](https://github.com/ngoloc2k4/universe-music/releases/latest)
 
 # Universe Music
 
@@ -27,14 +27,14 @@ effortlessly.
   <tbody>
      <tr>
       <td align="center" colspan="2">
-        <a href="https://github.com/ngoloc2k4/umihi-music/releases/latest">
+        <a href="https://github.com/ngoloc2k4/universe-music/releases/latest">
           <img src="https://i.postimg.cc/sxWv2J29/badge-github.png" height="70" alt="Get Universe Music on GitHub">
         </a>
       </td>
     </tr>
     <tr>
       <td align="center">
-        <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ngoloc2k4/umihi-music/">
+        <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ngoloc2k4/universe-music/">
           <img src="https://i.postimg.cc/X7JRYDCT/badge-obtainium.png" height="50" alt="Get Universe Music on Obtainium">
         </a>
       </td>
@@ -53,7 +53,7 @@ you download the app directly from GitHub, download the normal version._
 
 ## Support 🛟
 
-Open a [GitHub issue](https://github.com/ngoloc2k4/umihi-music/issues) for bugs and feature requests.
+Open a [GitHub issue](https://github.com/ngoloc2k4/universe-music/issues) for bugs and feature requests.
 
 ## Features ✨
 
@@ -98,9 +98,9 @@ Open a [GitHub issue](https://github.com/ngoloc2k4/umihi-music/issues) for bugs 
 
 **⚠️ This build may not be stable as it is not a release ⚠️**
 
-[![Beta APK Build](https://img.shields.io/github/actions/workflow/status/ngoloc2k4/umihi-music/build-release.yml?style=for-the-badge&label=Beta%20Build)](https://github.com/ngoloc2k4/umihi-music/actions/workflows/build-release.yml)
+[![Beta APK Build](https://img.shields.io/github/actions/workflow/status/ngoloc2k4/universe-music/build-release.yml?style=for-the-badge&label=Beta%20Build)](https://github.com/ngoloc2k4/universe-music/actions/workflows/build-release.yml)
 
-<a href="https://github.com/ngoloc2k4/umihi-music/releases/download/beta/UniverseMusic.apk"><img src="https://i.postimg.cc/sxWv2J29/badge-github.png" height="80"></a>
+<a href="https://github.com/ngoloc2k4/universe-music/releases/download/beta/UniverseMusic.apk"><img src="https://i.postimg.cc/sxWv2J29/badge-github.png" height="80"></a>
 
 ## Credits 🎨
 

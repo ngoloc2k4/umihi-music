@@ -136,7 +136,7 @@ class BetterLyricsProvider(
 
     companion object {
         private const val USER_AGENT =
-            "Universe Music v${BuildConfig.VERSION_NAME} (https://github.com/ngoloc2k4/umihi-music)"
+            "Universe Music v${BuildConfig.VERSION_NAME} (https://github.com/ngoloc2k4/universe-music)"
         private val GET_URL = "https://api.betterlyrics.org/getLyrics".toHttpUrl()
         private const val PARAM_SONG = "s"
         private const val PARAM_ARTIST = "a"

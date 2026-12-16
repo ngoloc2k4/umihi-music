@@ -1,4 +1,4 @@
-# Phat hanh cho fork ngoloc2k4/umihi-music (xem docs/RELEASING.md).
+# Phat hanh cho fork ngoloc2k4/universe-music (xem docs/RELEASING.md).
 #   push main        -> beta prerelease (tag "beta", cap nhat lien tuc)
 #   push tag vX.Y.Z  -> stable release (standalone + store APK)
 #   workflow_dispatch-> chon channel beta/stable de build thu
