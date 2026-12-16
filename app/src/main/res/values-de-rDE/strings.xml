@@ -9,7 +9,9 @@
     <string name="empty_playlist">Keine Titel in der Playlist</string>
     <string name="play">Abspielen</string>
     <string name="shuffle">Mischen</string>
-    <string name="songs">%1$d Lieder</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d Lieder</item>
+    </plurals>
     <string name="error">Fehler</string>
     <string name="previous">Vorherige</string>
     <string name="next">Nächste</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Die App ist aktuell !</string>
     <string name="update_check_failed">Fehler bei der Suche nach Updates</string>
     <string name="github_rate_limit_retry">GitHub API-Rate begrenzt. Erneut in %1$s.</string>
-    <string name="minutes">%1$d Minuten</string>
-    <string name="seconds">%1$d Sekunden</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d Minuten</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d Sekunden</item>
+    </plurals>
     <string name="update_available">Update verfügbar</string>
     <string name="new_version_body">Eine neue Version ist verfügbar. (%1$s)</string>
     <string name="log_out">Abmelden</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Herunterladen von %1$s - %2$s fehlgeschlagen</string>
     <string name="download_finished">Download abgeschlossen</string>
     <string name="playlist_downloaded">Wiedergabeliste heruntergeladen</string>
-    <string name="number_of_songs_downloaded">%1$d von %2$d Songs heruntergeladen</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d von %2$d Songs heruntergeladen</item>
+    </plurals>
     <string name="download_canceled">Download abgebrochen</string>
     <string name="failed_to_download_playlist">Download fehlgeschlagen %1$s</string>
     <string name="playlist_progress_name">Playlist Download-Fortschritt</string>
     <string name="playlist_progress_description">Zeigt Live-Fortschritt und Vervollständigungsbenachrichtigungen für Downloads der Wiedergabeliste</string>
     <string name="song_alerts_name">Song Download Warnungen</string>
     <string name="song_alerts_description">Benachrichtigt über individuelle Probleme beim Herunterladen von Liedern während der Wiedergabeliste</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">Auf Mobile Daten herunterladen</string>
     <string name="download_on_metered_description">Ermöglicht das Herunterladen von Liedern und Wiedergabelisten mit Ihrem mobilen Datenplan</string>
     <string name="offline_mode_title">Offline-Modus</string>

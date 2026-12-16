@@ -9,7 +9,9 @@
     <string name="empty_playlist">Geen nummers in de afspeellijst</string>
     <string name="play">Afspelen</string>
     <string name="shuffle">Shuffle</string>
-    <string name="songs">%1$d nummers</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d nummers</item>
+    </plurals>
     <string name="error">Foutmelding</string>
     <string name="previous">named@@0</string>
     <string name="next">Volgende</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">De app is up-to-date!</string>
     <string name="update_check_failed">Controleren op updates mislukt</string>
     <string name="github_rate_limit_retry">GitHub API snelheid beperkt. Probeer opnieuw in %1$s.</string>
-    <string name="minutes">%1$d minuten</string>
-    <string name="seconds">%1$d seconden</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d minuten</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d seconden</item>
+    </plurals>
     <string name="update_available">Update beschikbaar</string>
     <string name="new_version_body">Er is een nieuwe versie beschikbaar. (%1$s)</string>
     <string name="log_out">Log uit</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Downloaden van %1$s - %2$s mislukt</string>
     <string name="download_finished">Download voltooid</string>
     <string name="playlist_downloaded">Afspeellijst gedownload</string>
-    <string name="number_of_songs_downloaded">%1$d van %2$d nummers gedownload</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d van %2$d nummers gedownload</item>
+    </plurals>
     <string name="download_canceled">Download geannuleerd</string>
     <string name="failed_to_download_playlist">Downloaden van %1$s mislukt</string>
     <string name="playlist_progress_name">Afspeellijst Download Voortgang</string>
     <string name="playlist_progress_description">Toont live voortgang en voltooiingsmeldingen voor afspeellijst downloads</string>
     <string name="song_alerts_name">Nummer download waarschuwingen</string>
     <string name="song_alerts_description">Meldt over individuele downloadproblemen van het nummer tijdens het downloaden van de afspeellijst</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">Downloaden via mobiele data</string>
     <string name="download_on_metered_description">Staat het downloaden van afspeellijsten en nummers toe met uw mobiele gegevensplan</string>
     <string name="offline_mode_title">Offline modus</string>

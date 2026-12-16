@@ -9,7 +9,9 @@
     <string name="empty_playlist">Soittolistalla ei ole kappaleita</string>
     <string name="play">Toista</string>
     <string name="shuffle">Sekoita</string>
-    <string name="songs">%1$d kappaletta</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d kappaletta</item>
+    </plurals>
     <string name="error">Virhe</string>
     <string name="previous">Edellinen</string>
     <string name="next">Seuraava</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Sovellus on ajan tasalla !</string>
     <string name="update_check_failed">Päivitysten tarkistus epäonnistui</string>
     <string name="github_rate_limit_retry">GitHub API rate limited . Yritä uudelleen %1$s.</string>
-    <string name="minutes">%1$d minuuttia</string>
-    <string name="seconds">%1$d sekuntia</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d minuuttia</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d sekuntia</item>
+    </plurals>
     <string name="update_available">Päivitys Saatavilla</string>
     <string name="new_version_body">Uusi versio on saatavilla. (%1$s)</string>
     <string name="log_out">Kirjaudu Ulos</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">%1$s lataaminen epäonnistui - %2$s</string>
     <string name="download_finished">Lataus valmis</string>
     <string name="playlist_downloaded">Soittolista ladattu</string>
-    <string name="number_of_songs_downloaded">%1$d %2$d kappaletta ladattu</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d %2$d kappaletta ladattu</item>
+    </plurals>
     <string name="download_canceled">Lataus peruutettu</string>
     <string name="failed_to_download_playlist">%1$s lataaminen epäonnistui</string>
     <string name="playlist_progress_name">Soittolistan Latauksen Edistyminen</string>
     <string name="playlist_progress_description">Näyttää suoran edistymisen ja soittolistojen latausten valmistumisen ilmoitukset</string>
     <string name="song_alerts_name">Kappaleen Lataushälytykset</string>
     <string name="song_alerts_description">Ilmoitukset yksittäisistä kappaleen latausongelmista soittolistan latausten aikana</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">Lataa mobiilidatalla</string>
     <string name="download_on_metered_description">Mahdollistaa kappaleiden ja soittolistojen lataamisen mobiilidatan avulla</string>
     <string name="offline_mode_title">Offline-Tila</string>

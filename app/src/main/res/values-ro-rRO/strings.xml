@@ -9,7 +9,9 @@
     <string name="empty_playlist">Nicio melodie în lista de redare</string>
     <string name="play">Redare</string>
     <string name="shuffle">Amestecare</string>
-    <string name="songs">%1$d melodii</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d melodii</item>
+    </plurals>
     <string name="error">Eroare</string>
     <string name="previous">Anterior</string>
     <string name="next">Următoarea</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Aplicația este actualizată!</string>
     <string name="update_check_failed">Verificarea actualizărilor a eșuat</string>
     <string name="github_rate_limit_retry">Rata API-ului GitHub este limitată. Reîncercați în %1$s.</string>
-    <string name="minutes">%1$d minute</string>
-    <string name="seconds">%1$d secunde</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d minute</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d secunde</item>
+    </plurals>
     <string name="update_available">Actualizare disponibilă</string>
     <string name="new_version_body">Este disponibilă o versiune nouă. (%1$s)</string>
     <string name="log_out">Ieșire din cont</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Descărcarea %1$s - %2$s a eșuat</string>
     <string name="download_finished">Descărcare terminată</string>
     <string name="playlist_downloaded">Playlist descărcat</string>
-    <string name="number_of_songs_downloaded">%1$d din %2$d melodii descărcate</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d din %2$d melodii descărcate</item>
+    </plurals>
     <string name="download_canceled">Descărcare anulată</string>
     <string name="failed_to_download_playlist">Descărcarea %1$s a eșuat</string>
     <string name="playlist_progress_name">Progres descărcare listă</string>
     <string name="playlist_progress_description">Arată progresul live şi notificările de finalizare pentru descărcările din lista de redare</string>
     <string name="song_alerts_name">Melodie descărcați alerte</string>
     <string name="song_alerts_description">Notificări despre problemele de descărcare a melodiilor în timpul descărcărilor din lista de redare</string>
-    <string name="short_minutes">%1$d min.</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min.</item>
+    </plurals>
     <string name="download_on_metered_title">Descarcă datele mobile</string>
     <string name="download_on_metered_description">Permite descărcarea de melodii și liste de redare folosind planul de date mobile</string>
     <string name="offline_mode_title">Mod offline</string>

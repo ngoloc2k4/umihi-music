@@ -9,7 +9,9 @@
     <string name="empty_playlist">Inga låtar i spellistan</string>
     <string name="play">Spela</string>
     <string name="shuffle">Blanda</string>
-    <string name="songs">%1$d låtar</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d låtar</item>
+    </plurals>
     <string name="error">Fel</string>
     <string name="previous">Föregående</string>
     <string name="next">Nästa</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Appen är uppdaterad!</string>
     <string name="update_check_failed">Det gick inte att söka efter uppdateringar</string>
     <string name="github_rate_limit_retry">GitHub API-hastighet begränsad. Försök igen i %1$s.</string>
-    <string name="minutes">%1$d minuter</string>
-    <string name="seconds">%1$d sekunder</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d minuter</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d sekunder</item>
+    </plurals>
     <string name="update_available">Uppdatering tillgänglig</string>
     <string name="new_version_body">En ny version är tillgänglig. (%1$s)</string>
     <string name="log_out">Logga ut</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Det gick inte att ladda ner %1$s - %2$s</string>
     <string name="download_finished">Nedladdning slutförd</string>
     <string name="playlist_downloaded">Spellista nerladdad</string>
-    <string name="number_of_songs_downloaded">%1$d av %2$d låtar hämtade</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d av %2$d låtar hämtade</item>
+    </plurals>
     <string name="download_canceled">Nedladdningen avbröts</string>
     <string name="failed_to_download_playlist">Det gick inte att ladda ner %1$s</string>
     <string name="playlist_progress_name">Spellista nedladdningsförlopp</string>
     <string name="playlist_progress_description">Visar realtidsaviseringar och slutförandeaviseringar för spellista nedladdningar</string>
     <string name="song_alerts_name">Låten ladda ner varningar</string>
     <string name="song_alerts_description">Notifierar om enskilda låthämtningsproblem under nedladdning av spellista</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">Ladda ner på mobildata</string>
     <string name="download_on_metered_description">Tillåter nedladdning av låtar och spellistor med din mobildataplan</string>
     <string name="offline_mode_title">Offline läge</string>

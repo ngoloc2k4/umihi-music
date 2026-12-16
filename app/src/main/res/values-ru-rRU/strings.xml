@@ -9,7 +9,9 @@
     <string name="empty_playlist">Нет песен в плейлисте</string>
     <string name="play">Играть</string>
     <string name="shuffle">Перемешать</string>
-    <string name="songs">%1$d песен</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d песен</item>
+    </plurals>
     <string name="error">Ошибка</string>
     <string name="previous">Предыдущий</string>
     <string name="next">Следующий</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Приложение актуально!</string>
     <string name="update_check_failed">Не удалось проверить обновления</string>
     <string name="github_rate_limit_retry">Скорость GitHub API ограничена. Повторите попытку через %1$s.</string>
-    <string name="minutes">%1$d минут</string>
-    <string name="seconds">%1$d секунд</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d минут</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d секунд</item>
+    </plurals>
     <string name="update_available">Доступно обновление</string>
     <string name="new_version_body">Доступна новая версия. (%1$s)</string>
     <string name="log_out">Выйти</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Не удалось загрузить %1$s - %2$s</string>
     <string name="download_finished">Загрузка завершена</string>
     <string name="playlist_downloaded">Плейлист загружен</string>
-    <string name="number_of_songs_downloaded">Загружено %1$d из %2$d песен</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">Загружено %1$d из %2$d песен</item>
+    </plurals>
     <string name="download_canceled">Загрузка отменена</string>
     <string name="failed_to_download_playlist">Не удалось загрузить %1$s</string>
     <string name="playlist_progress_name">Прогресс загрузки плейлиста</string>
     <string name="playlist_progress_description">Показывает прогресс и уведомления о завершении загрузки плейлиста</string>
     <string name="song_alerts_name">Оповещения о загрузке песен</string>
     <string name="song_alerts_description">Уведомляет об ошибках загрузки отдельных песен во время загрузки плейлиста</string>
-    <string name="short_minutes">%1$d мин</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d мин</item>
+    </plurals>
     <string name="download_on_metered_title">Скачивание через мобильные данные</string>
     <string name="download_on_metered_description">Позволяет загружать песни и плейлисты с помощью вашего мобильного тарифного плана</string>
     <string name="offline_mode_title">Офлайн режим</string>

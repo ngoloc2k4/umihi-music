@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -129,7 +130,11 @@ fun SleepTimerBottomSheet(
                         modifier = Modifier.weight(1f),
                     )
                     Text(
-                        text = stringResource(R.string.minutes, sliderState.value.roundToInt()),
+                        text = pluralStringResource(
+                            R.plurals.minutes,
+                            sliderState.value.roundToInt(),
+                            sliderState.value.roundToInt()
+                        ),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.primary,
@@ -156,12 +161,12 @@ fun SleepTimerBottomSheet(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        text = stringResource(R.string.short_minutes, minLabel),
+                        text = pluralStringResource(R.plurals.short_minutes, minLabel, minLabel),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        text = stringResource(R.string.short_minutes, maxLabel),
+                        text = pluralStringResource(R.plurals.short_minutes, maxLabel, maxLabel),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

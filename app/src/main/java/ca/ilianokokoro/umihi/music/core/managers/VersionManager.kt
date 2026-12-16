@@ -118,9 +118,17 @@ object VersionManager {
         } catch (e: GithubRateLimitException) {
             if (manualCheck) {
                 val formattedTime = if (e.retryAfterSeconds >= 60) {
-                    context.getString(R.string.minutes, e.retryAfterSeconds / 60)
+                    context.resources.getQuantityString(
+                        R.plurals.minutes,
+                        (e.retryAfterSeconds / 60).toInt(),
+                        e.retryAfterSeconds / 60
+                    )
                 } else {
-                    context.getString(R.string.seconds, e.retryAfterSeconds)
+                    context.resources.getQuantityString(
+                        R.plurals.seconds,
+                        e.retryAfterSeconds.toInt(),
+                        e.retryAfterSeconds
+                    )
                 }
 
                 val message = context.getString(R.string.github_rate_limit_retry, formattedTime)

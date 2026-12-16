@@ -9,7 +9,9 @@
     <string name="empty_playlist">Немає пісень у списку відтворення</string>
     <string name="play">Відтворити</string>
     <string name="shuffle">Випадковий порядок</string>
-    <string name="songs">%1$d пісень</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d пісень</item>
+    </plurals>
     <string name="error">Помилка</string>
     <string name="previous">Попереднє</string>
     <string name="next">Уперед</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Додаток в актуальному стані!</string>
     <string name="update_check_failed">Не вдалося перевірити наявність оновлень</string>
     <string name="github_rate_limit_retry">GitHub API rate limited. Retry in %1$s.</string>
-    <string name="minutes">%1$d хвилин</string>
-    <string name="seconds">%1$d seconds</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d хвилин</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
     <string name="update_available">Доступне оновлення</string>
     <string name="new_version_body">Доступна нова версія (%1$s)</string>
     <string name="log_out">Вийти з системи</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Не вдалося завантажити %1$s - %2$s</string>
     <string name="download_finished">Завантаження завершено</string>
     <string name="playlist_downloaded">Список відтворення завантажено</string>
-    <string name="number_of_songs_downloaded">%1$d %2$d пісень завантажено</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d %2$d пісень завантажено</item>
+    </plurals>
     <string name="download_canceled">Завантаження скасовано</string>
     <string name="failed_to_download_playlist">Не вдалося завантажити %1$s</string>
     <string name="playlist_progress_name">Прогрес завантаження плейлиста</string>
     <string name="playlist_progress_description">Показує сповіщення про перебіг гри і закінчення списку відтворення для завантаження</string>
     <string name="song_alerts_name">Попередження про завантаження пісні</string>
     <string name="song_alerts_description">Повідомляє про проблеми при завантаженні окремої пісні під час завантаження списку відтворення</string>
-    <string name="short_minutes">%1$d хв</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d хв</item>
+    </plurals>
     <string name="download_on_metered_title">Завантажити з мобільного інтернету</string>
     <string name="download_on_metered_description">Дозволяє завантажувати пісні та списки відтворення за допомогою плану мобільного інтернету</string>
     <string name="offline_mode_title">Автономний режим</string>

@@ -9,7 +9,9 @@
     <string name="empty_playlist">لا توجد أغاني في قائمة التشغيل</string>
     <string name="play">تشغيل</string>
     <string name="shuffle">خلط</string>
-    <string name="songs">%1$d songs</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d songs</item>
+    </plurals>
     <string name="error">خطأ</string>
     <string name="previous">السابق</string>
     <string name="next">التالي</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">التطبيق محدث!</string>
     <string name="update_check_failed">فشل التحقق من وجود تحديثات</string>
     <string name="github_rate_limit_retry">معدل API GitHub محدود. أعد المحاولة في %1$s.</string>
-    <string name="minutes">%1$d دقيقة</string>
-    <string name="seconds">%1$d ثواني</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d دقيقة</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d ثواني</item>
+    </plurals>
     <string name="update_available">تحديث متوفر</string>
     <string name="new_version_body">نسخة جديدة متوفرة. (%1$s)</string>
     <string name="log_out">تسجيل الخروج</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">فشل تحميل %1$s - %2$s</string>
     <string name="download_finished">انتهى التحميل</string>
     <string name="playlist_downloaded">تم تنزيل قائمة التشغيل</string>
-    <string name="number_of_songs_downloaded">%1$d من %2$d تم تنزيل الأغاني</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d من %2$d تم تنزيل الأغاني</item>
+    </plurals>
     <string name="download_canceled">تم إلغاء التحميل</string>
     <string name="failed_to_download_playlist">فشل تحميل %1$s</string>
     <string name="playlist_progress_name">تقدم تنزيل قائمة التشغيل</string>
     <string name="playlist_progress_description">إظهار التقدم المباشر وإشعارات الإكمال لتنزيلات قائمة التشغيل</string>
     <string name="song_alerts_name">تنبيهات تنزيل الأغنية</string>
     <string name="song_alerts_description">تنبيهات حول مشاكل تحميل الأغنية الفردية أثناء تحميل قائمة التشغيل</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">تحميل على بيانات الجوال</string>
     <string name="download_on_metered_description">يسمح بتحميل الأغاني وقوائم التشغيل باستخدام خطة بيانات الجوال الخاصة بك</string>
     <string name="offline_mode_title">وضع غير متصل</string>

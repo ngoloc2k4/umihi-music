@@ -9,7 +9,9 @@
     <string name="empty_playlist">Nyo UwUs in da pwaywist</string>
     <string name="play">Pway</string>
     <string name="shuffle">Shuwffwe</string>
-    <string name="songs">%1$d swongs</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d swongs</item>
+    </plurals>
     <string name="error">Ewwow</string>
     <string name="previous">Pwevious</string>
     <string name="next">Nyext</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">D-Da app is up to date ?-?-?!?1</string>
     <string name="update_check_failed">Faiwed to check fow updates :&lt;</string>
     <string name="github_rate_limit_retry">GitHub API rate wimited. Wetry in %1$s.</string>
-    <string name="minutes">%1$d minwuites</string>
-    <string name="seconds">%1$d secwonds</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d minwuites</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d secwonds</item>
+    </plurals>
     <string name="update_available">Update Avaiwabwe!</string>
     <string name="new_version_body">OwO w-what\'s dis? nyew vewsion is avaiwabwe! (%1$s)</string>
     <string name="log_out">Wog Out :&lt;</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Faiwed to downwoad %1$s - %2$s :&lt;</string>
     <string name="download_finished">Downwoad finished :3</string>
     <string name="playlist_downloaded">Pwaywist downwoaded :3</string>
-    <string name="number_of_songs_downloaded">%1$d of %2$d swongs downwoaded</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d of %2$d swongs downwoaded</item>
+    </plurals>
     <string name="download_canceled">Downwoad Cancewed</string>
     <string name="failed_to_download_playlist">Faiwed to downwoad %1$s :&lt;</string>
     <string name="playlist_progress_name">Pwaywist Downwoad Pwogwess</string>
     <string name="playlist_progress_description">Shows wive pwogwess and compwetion notifications fow pwaywist downwoads</string>
     <string name="song_alerts_name">Swong Downwoad Awwerts</string>
     <string name="song_alerts_description">Notifies about individuaw swong downwoad issues duwing pwaywist downwoads</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">Downwoad on Mobiwe Data</string>
     <string name="download_on_metered_description">Awwows downwoading swongs and pwaywists using youw mobiwe data pwan</string>
     <string name="offline_mode_title">Offwine Mode</string>

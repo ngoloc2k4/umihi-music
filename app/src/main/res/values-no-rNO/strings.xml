@@ -9,7 +9,9 @@
     <string name="empty_playlist">Ingen sanger i spillelisten</string>
     <string name="play">Spill</string>
     <string name="shuffle">Bland</string>
-    <string name="songs">%1$d sanger</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d sanger</item>
+    </plurals>
     <string name="error">Feil</string>
     <string name="previous">Forrige</string>
     <string name="next">Neste</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Appen er oppdatert!</string>
     <string name="update_check_failed">Kunne ikke se etter oppdateringer</string>
     <string name="github_rate_limit_retry">GitHub API-rate begrenset. Prøv igjen i %1$s.</string>
-    <string name="minutes">%1$d minutter</string>
-    <string name="seconds">%1$d sekunder</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d minutter</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d sekunder</item>
+    </plurals>
     <string name="update_available">Oppdatering tilgjengelig</string>
     <string name="new_version_body">En ny versjon er tilgjengelig. (%1$s)</string>
     <string name="log_out">Logg ut</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Kunne ikke laste ned %1$s - %2$s</string>
     <string name="download_finished">Nedlasting ferdig</string>
     <string name="playlist_downloaded">Spilleliste lastet ned</string>
-    <string name="number_of_songs_downloaded">%1$d av %2$d sanger lastet ned</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d av %2$d sanger lastet ned</item>
+    </plurals>
     <string name="download_canceled">Nedlasting avbrutt</string>
     <string name="failed_to_download_playlist">Kan ikke laste ned %1$s</string>
     <string name="playlist_progress_name">Nedlasting av spilleliste Status</string>
     <string name="playlist_progress_description">Viser live-fremgang og fullføring for nedlasting av spilleliste</string>
     <string name="song_alerts_name">Last ned varsler</string>
     <string name="song_alerts_description">Foreslår om individuelle problemer med sangen nedlastingen under spillelisten</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">Last ned på mobildata</string>
     <string name="download_on_metered_description">Tillater nedlasting av sanger og spillelister ved hjelp av mobildataplanen din</string>
     <string name="offline_mode_title">Frakoblet modus</string>

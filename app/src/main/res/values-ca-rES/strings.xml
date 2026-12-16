@@ -9,7 +9,9 @@
     <string name="empty_playlist">No hi ha cap cançó a la llista de reproducció</string>
     <string name="play">Reprodueix</string>
     <string name="shuffle">Aleatori</string>
-    <string name="songs">%1$d Cançons</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d Cançons</item>
+    </plurals>
     <string name="error">Error</string>
     <string name="previous">Anterior</string>
     <string name="next">Següent</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">L’aplicació està actualitzada!</string>
     <string name="update_check_failed">No s’ha pogut comprovar si hi ha actualitzacions</string>
     <string name="github_rate_limit_retry">GitHub API rate limited. Retry in %1$s.</string>
-    <string name="minutes">%1$d minutes</string>
-    <string name="seconds">%1$d seconds</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
     <string name="update_available">Actualització Disponible</string>
     <string name="new_version_body">Hi ha disponible una nova versió. (%1$s)</string>
     <string name="log_out">Tanca la sessió</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Failed to download %1$s - %2$s</string>
     <string name="download_finished">Download finished</string>
     <string name="playlist_downloaded">Playlist downloaded</string>
-    <string name="number_of_songs_downloaded">%1$d of %2$d songs downloaded</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d of %2$d songs downloaded</item>
+    </plurals>
     <string name="download_canceled">Download canceled</string>
     <string name="failed_to_download_playlist">Failed to download %1$s</string>
     <string name="playlist_progress_name">Playlist Download Progress</string>
     <string name="playlist_progress_description">Shows live progress and completion notifications for playlist downloads</string>
     <string name="song_alerts_name">Song Download Alerts</string>
     <string name="song_alerts_description">Notifies about individual song download issues during playlist downloads</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">Download on Mobile Data</string>
     <string name="download_on_metered_description">Allows downloading songs and playlists using your mobile data plan</string>
     <string name="offline_mode_title">Offline Mode</string>
