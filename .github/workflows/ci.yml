@@ -1,7 +1,7 @@
 # CI cho fork ngoloc2k4/umihi-music.
-# Mục đích: kiểm tra mọi pull request và branch tính năng trước khi merge,
-# tách hẳn khỏi build-release.yml (workflow đó chỉ lo ký + phát hành).
-# Không cần secret nào: build debug dùng key debug mặc định của Android.
+# Kiem tra moi pull request truoc khi merge; tach han khoi
+# build-release.yml (workflow do chi lo ky + phat hanh).
+# Khong can secret: build debug dung key debug mac dinh cua Android.
 name: CI
 
 permissions:
@@ -11,13 +11,20 @@ on:
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
+      - ".github/ISSUE_TEMPLATE/**"
   push:
     branches:
       - "feat/**"
       - "fix/**"
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
   workflow_dispatch:
 
-# Push liên tục lên cùng branch thì huỷ run cũ, đỡ tốn phút CI.
+# Push lien tuc len cung branch thi huy run cu, do ton phut CI.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -30,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Khớp build-release.yml: Temurin JDK 21 + cache Gradle.
+      # Temurin JDK 21 + cache Gradle (khop build-release.yml).
       - name: Set up JDK 21
         uses: actions/setup-java@v6
         with:
@@ -41,35 +48,32 @@ jobs:
       - name: Change wrapper permissions
         run: chmod +x ./gradlew
 
-      # Repo hiện chưa có unit test nào; bước này vẫn chạy để khi thêm
-      # test đầu tiên là CI tự bắt được, không phải sửa workflow nữa.
-      - name: Unit tests
-        run: ./gradlew testStandaloneDebugUnitTest
+      # Gop test + assemble trong mot lan goi Gradle de dung chung
+      # daemon/configuration cache. Repo chua co unit test nao; buoc
+      # nay van chay de khi them test dau tien CI tu bat duoc.
+      - name: Unit tests and assemble debug APK
+        run: ./gradlew testStandaloneDebugUnitTest assembleStandaloneDebug
 
-      # Lint chạy nhưng chưa chặn merge ở giai đoạn đầu: code upstream
-      # có thể đang có sẵn cảnh báo/lỗi lint chưa ai dọn. Báo cáo được
-      # tải lên làm artifact để xem; khi đã dọn sạch thì bỏ
-      # continue-on-error để lint thành cổng chặn thật.
-      - name: Android lint (chưa chặn merge)
+      # Lint chay nhung chua chan merge: con 134 errors + 57 warnings
+      # no san tu upstream (do 16/12/2026). Don sach xong thi bo
+      # continue-on-error de lint thanh cong chan that.
+      - name: Android lint (chua chan merge)
         continue-on-error: true
         run: ./gradlew lintStandaloneDebug
 
       - name: Upload lint report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lint-report
           path: app/build/reports/lint-results-standaloneDebug.html
           if-no-files-found: ignore
-          retention-days: 14
-
-      - name: Assemble debug APK
-        run: ./gradlew assembleStandaloneDebug
+          retention-days: 7
 
       - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: umihi-debug-${{ github.sha }}
           path: app/build/outputs/apk/standalone/debug/*.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
