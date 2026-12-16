@@ -1,0 +1,75 @@
+# CI cho fork ngoloc2k4/umihi-music.
+# Mục đích: kiểm tra mọi pull request và branch tính năng trước khi merge,
+# tách hẳn khỏi build-release.yml (workflow đó chỉ lo ký + phát hành).
+# Không cần secret nào: build debug dùng key debug mặc định của Android.
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - "feat/**"
+      - "fix/**"
+  workflow_dispatch:
+
+# Push liên tục lên cùng branch thì huỷ run cũ, đỡ tốn phút CI.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Khớp build-release.yml: Temurin JDK 21 + cache Gradle.
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Change wrapper permissions
+        run: chmod +x ./gradlew
+
+      # Repo hiện chưa có unit test nào; bước này vẫn chạy để khi thêm
+      # test đầu tiên là CI tự bắt được, không phải sửa workflow nữa.
+      - name: Unit tests
+        run: ./gradlew testStandaloneDebugUnitTest
+
+      # Lint chạy nhưng chưa chặn merge ở giai đoạn đầu: code upstream
+      # có thể đang có sẵn cảnh báo/lỗi lint chưa ai dọn. Báo cáo được
+      # tải lên làm artifact để xem; khi đã dọn sạch thì bỏ
+      # continue-on-error để lint thành cổng chặn thật.
+      - name: Android lint (chưa chặn merge)
+        continue-on-error: true
+        run: ./gradlew lintStandaloneDebug
+
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: app/build/reports/lint-results-standaloneDebug.html
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Assemble debug APK
+        run: ./gradlew assembleStandaloneDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: umihi-debug-${{ github.sha }}
+          path: app/build/outputs/apk/standalone/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
