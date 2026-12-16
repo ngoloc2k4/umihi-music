@@ -40,14 +40,15 @@ Flavors: `standalone` (GitHub release, in-app updater enabled) and
 
 - Source strings: `app/src/main/res/values/strings.xml`. English is the
   source language; every user-visible string goes there first.
-- Do not hand-edit `values-*/strings.xml` translation files except for
-  the source language and urgent fixes; translations are managed in
-  Crowdin and synced by PR (`.github/workflows/crowdin-sync.yml`).
+- English is the primary language of this fork. Existing locale files
+  are kept as-is; new strings may stay English-only until someone
+  translates them. There is no translation platform: translation
+  contributions come as normal pull requests editing
+  `values-<locale>/strings.xml` directly.
 - Count strings must use `<plurals>` (one/other/few/many as the
   language needs), never string concatenation or a plain `%d songs`.
-- Untranslated strings must not be exported from Crowdin; Android
-  falls back to English, which is honest, unlike English text copied
-  into a locale file pretending to be translated.
+- Do not copy English text into a locale file to fake completeness;
+  Android falls back to English for missing strings, which is honest.
 
 ## Releases and signing
 
