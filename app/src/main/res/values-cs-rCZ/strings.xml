@@ -9,7 +9,9 @@
     <string name="empty_playlist">Žádné skladby v playlistu</string>
     <string name="play">Hrát</string>
     <string name="shuffle">Zamíchat</string>
-    <string name="songs">%1$d skladeb</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d skladeb</item>
+    </plurals>
     <string name="error">Chyba</string>
     <string name="previous">Předchozí</string>
     <string name="next">Další</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Aplikace je aktuální!</string>
     <string name="update_check_failed">Nepodařilo se zkontrolovat aktualizace</string>
     <string name="github_rate_limit_retry">GitHub API sazba omezená. Zkuste to znovu v %1$s.</string>
-    <string name="minutes">%1$d minut</string>
-    <string name="seconds">%1$d sekund</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d minut</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d sekund</item>
+    </plurals>
     <string name="update_available">Aktualizace dostupná</string>
     <string name="new_version_body">Je k dispozici nová verze. (%1$s)</string>
     <string name="log_out">Odhlásit se</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Nepodařilo se stáhnout %1$s - %2$s</string>
     <string name="download_finished">Stahování dokončeno</string>
     <string name="playlist_downloaded">Playlist stažen</string>
-    <string name="number_of_songs_downloaded">%1$d z %2$d stažených skladeb</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d z %2$d stažených skladeb</item>
+    </plurals>
     <string name="download_canceled">Stahování zrušeno</string>
     <string name="failed_to_download_playlist">Nepodařilo se stáhnout %1$s</string>
     <string name="playlist_progress_name">Průběh stahování playlistu</string>
     <string name="playlist_progress_description">Zobrazí oznámení o pokroku a dokončení stahování ze seznamu skladeb</string>
     <string name="song_alerts_name">Upozornění na stažení skladby</string>
     <string name="song_alerts_description">Upozorňuje na problémy při stahování jednotlivých skladeb</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">Stáhnout v mobilních datech</string>
     <string name="download_on_metered_description">Umožňuje stahování skladeb a playlistů pomocí vašeho mobilního datového plánu</string>
     <string name="offline_mode_title">Offline režim</string>

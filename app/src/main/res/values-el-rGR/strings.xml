@@ -9,7 +9,9 @@
     <string name="empty_playlist">Δεν υπάρχουν τραγούδια στη λίστα αναπαραγωγής</string>
     <string name="play">Αναπαραγωγή</string>
     <string name="shuffle">Τυχαία Αναπαραγωγή</string>
-    <string name="songs">%1$d τραγούδια</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d τραγούδια</item>
+    </plurals>
     <string name="error">Σφάλμα</string>
     <string name="previous">Προηγούμενο</string>
     <string name="next">Επόμενο</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Η εφαρμογή είναι ενημερωμένη!</string>
     <string name="update_check_failed">Αποτυχία ελέγχου για ενημερώσεις</string>
     <string name="github_rate_limit_retry">Περιορισμένη τιμή API GitHub. Προσπαθήστε ξανά σε %1$s.</string>
-    <string name="minutes">%1$d λεπτά</string>
-    <string name="seconds">%1$d δευτερόλεπτα</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d λεπτά</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d δευτερόλεπτα</item>
+    </plurals>
     <string name="update_available">Διαθέσιμη Ενημέρωση</string>
     <string name="new_version_body">Μια νέα έκδοση είναι διαθέσιμη. (%1$s)</string>
     <string name="log_out">Αποσύνδεση</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Αποτυχία λήψης %1$s - %2$s</string>
     <string name="download_finished">Η λήψη ολοκληρώθηκε</string>
     <string name="playlist_downloaded">Λήψη λίστας αναπαραγωγής</string>
-    <string name="number_of_songs_downloaded">%1$d από τα τραγούδια %2$d κατέβηκαν</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d από τα τραγούδια %2$d κατέβηκαν</item>
+    </plurals>
     <string name="download_canceled">Η λήψη ακυρώθηκε</string>
     <string name="failed_to_download_playlist">Αποτυχία λήψης %1$s</string>
     <string name="playlist_progress_name">Πρόοδος Λήψης Λίστας Αναπαραγωγής</string>
     <string name="playlist_progress_description">Εμφανίζει ζωντανές ειδοποιήσεις προόδου και ολοκλήρωσης για λήψεις λίστας αναπαραγωγής</string>
     <string name="song_alerts_name">Ειδοποιήσεις Λήψης Τραγουδιού</string>
     <string name="song_alerts_description">Ειδοποιεί για μεμονωμένα ζητήματα λήψης τραγουδιού κατά τη διάρκεια λήψεων λίστας αναπαραγωγής</string>
-    <string name="short_minutes">%1$d λεπτά</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d λεπτά</item>
+    </plurals>
     <string name="download_on_metered_title">Λήψη δεδομένων κινητής τηλεφωνίας</string>
     <string name="download_on_metered_description">Επιτρέπει τη λήψη τραγουδιών και λιστών αναπαραγωγής χρησιμοποιώντας το πλάνο δεδομένων κινητής τηλεφωνίας</string>
     <string name="offline_mode_title">Λειτουργία Χωρίς Σύνδεση</string>

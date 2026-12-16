@@ -9,7 +9,9 @@
     <string name="empty_playlist">Brak utworów na liście odtwarzania</string>
     <string name="play">Odtwórz</string>
     <string name="shuffle">Losuj</string>
-    <string name="songs">%1$d utworów</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d utworów</item>
+    </plurals>
     <string name="error">Błąd</string>
     <string name="previous">Poprzedni</string>
     <string name="next">Następny</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Aplikacja jest aktualna!</string>
     <string name="update_check_failed">Nie udało się sprawdzić aktualizacji</string>
     <string name="github_rate_limit_retry">Prędkość API GitHub jest ograniczona. Spróbuj ponownie w %1$s.</string>
-    <string name="minutes">%1$d minut</string>
-    <string name="seconds">%1$d sekund</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d minut</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d sekund</item>
+    </plurals>
     <string name="update_available">Dostępna aktualizacja</string>
     <string name="new_version_body">Dostępna jest nowa wersja (%1$s)</string>
     <string name="log_out">Wyloguj</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Nie udało się pobrać %1$s - %2$s</string>
     <string name="download_finished">Pobieranie zakończone</string>
     <string name="playlist_downloaded">Lista odtwarzania pobrana</string>
-    <string name="number_of_songs_downloaded">%1$d z %2$d utworów pobranych</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d z %2$d utworów pobranych</item>
+    </plurals>
     <string name="download_canceled">Pobieranie anulowane</string>
     <string name="failed_to_download_playlist">Nie udało się pobrać %1$s</string>
     <string name="playlist_progress_name">Postęp pobierania listy odtwarzania</string>
     <string name="playlist_progress_description">Pokazuje powiadomienia o postępach na żywo i zakończeniu pobierania list odtwarzania</string>
     <string name="song_alerts_name">Powiadomienia o pobieraniu utworów</string>
     <string name="song_alerts_description">Powiadamia o indywidualnych problemach z pobieraniem utworu podczas pobierania listy odtwarzania</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">Pobierz na dane mobilne</string>
     <string name="download_on_metered_description">Pozwala na pobieranie utworów i list odtwarzania przy użyciu planu danych mobilnych</string>
     <string name="offline_mode_title">Tryb offline</string>

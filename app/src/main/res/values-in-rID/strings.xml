@@ -9,7 +9,9 @@
     <string name="empty_playlist">Tidak ada lagu dalam playlist</string>
     <string name="play">Putar</string>
     <string name="shuffle">Acak</string>
-    <string name="songs">%1$d lagu-lagu</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d lagu-lagu</item>
+    </plurals>
     <string name="error">Eror</string>
     <string name="previous">Sebelumnya</string>
     <string name="next">Berikutnya</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Aplikasi sudah versi terbaru!</string>
     <string name="update_check_failed">Gagal untuk mengecek pembaharuan</string>
     <string name="github_rate_limit_retry">API Github rate limited. Coba lagi dalam %1$s.</string>
-    <string name="minutes">%1$d menit</string>
-    <string name="seconds">%1$d detik</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d menit</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
     <string name="update_available">Pembaharuan Tersedia</string>
     <string name="new_version_body">Versi baru tersedia. (%1$s)</string>
     <string name="log_out">Keluar</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Gagal untuk mengunduh %1$s - %2$s</string>
     <string name="download_finished">Unduh selesai</string>
     <string name="playlist_downloaded">Playlist terunduh</string>
-    <string name="number_of_songs_downloaded">%1$d dari %2$d lagu terunduh</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d dari %2$d lagu terunduh</item>
+    </plurals>
     <string name="download_canceled">Unduh terbatalkan</string>
     <string name="failed_to_download_playlist">Gagal untuk mengunduh %1$s</string>
     <string name="playlist_progress_name">Progress Unduhan Playlist</string>
     <string name="playlist_progress_description">Menampilkan progress dan notifikasi penyelesaian untuk unduhan</string>
     <string name="song_alerts_name">Peringatan Unduhan Lagu</string>
     <string name="song_alerts_description">Memberi tahu jika ada masalah saat mengunduh lagu</string>
-    <string name="short_minutes">%1$d mnt</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d mnt</item>
+    </plurals>
     <string name="download_on_metered_title">Unduh melalui Data Seluler</string>
     <string name="download_on_metered_description">Mengizinkan pengunduhan lagu dan playlist melalui data seluler</string>
     <string name="offline_mode_title">Mode Offline</string>

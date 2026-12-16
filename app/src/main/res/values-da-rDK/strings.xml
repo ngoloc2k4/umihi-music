@@ -9,7 +9,9 @@
     <string name="empty_playlist">Ingen sange i spillelisten</string>
     <string name="play">Afspil</string>
     <string name="shuffle">Bland</string>
-    <string name="songs">%1$d sange</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d sange</item>
+    </plurals>
     <string name="error">Fejl</string>
     <string name="previous">Forrige</string>
     <string name="next">Næste</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Appen er opdateret!</string>
     <string name="update_check_failed">Mislykkedes at tjekke for opdateringer</string>
     <string name="github_rate_limit_retry">GitHub API rate begrænset. Prøv igen i %1$s.</string>
-    <string name="minutes">%1$d minutter</string>
-    <string name="seconds">%1$d sekunder</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d minutter</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d sekunder</item>
+    </plurals>
     <string name="update_available">Opdatering Tilgængelig</string>
     <string name="new_version_body">En ny version er tilgængelig. (%1$s)</string>
     <string name="log_out">Log Ud</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Kunne ikke downloade %1$s - %2$s</string>
     <string name="download_finished">Download færdig</string>
     <string name="playlist_downloaded">Afspilningsliste downloadet</string>
-    <string name="number_of_songs_downloaded">%1$d af %2$d sange downloadet</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d af %2$d sange downloadet</item>
+    </plurals>
     <string name="download_canceled">Download annulleret</string>
     <string name="failed_to_download_playlist">Kunne ikke downloade %1$s</string>
     <string name="playlist_progress_name">Afspilningsliste Download Fremskridt</string>
     <string name="playlist_progress_description">Viser live fremskridt og fuldførelse meddelelser for afspilningsliste downloads</string>
     <string name="song_alerts_name">Advarsler Om Sangdownload</string>
     <string name="song_alerts_description">Notifikationer om individuelle problemer med sangdownload under afspilningsliste downloads</string>
-    <string name="short_minutes">%1$d min</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d min</item>
+    </plurals>
     <string name="download_on_metered_title">Download på mobildata</string>
     <string name="download_on_metered_description">Tillader at downloade sange og afspilningslister ved hjælp af dit mobildataabonnement</string>
     <string name="offline_mode_title">Offline Tilstand</string>

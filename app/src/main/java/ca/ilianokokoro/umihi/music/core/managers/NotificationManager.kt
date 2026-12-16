@@ -116,7 +116,12 @@ object NotificationManager {
         val notification = getBaseNotification(context, NotificationChannels.PLAYLIST_DOWNLOAD)
             .setContentTitle(playlist.info.title)
             .setContentText(
-                context.getString(R.string.number_of_songs_downloaded, currentSong, totalSongs)
+                context.resources.getQuantityString(
+                    R.plurals.number_of_songs_downloaded,
+                    totalSongs,
+                    currentSong,
+                    totalSongs
+                )
             )
             .setSmallIcon(android.R.drawable.stat_sys_download)
             .setProgress(totalSongs, currentSong, false)
@@ -171,8 +176,9 @@ object NotificationManager {
                         R.string.playlist_downloaded,
                     )
                 } :  ${
-                    context.getString(
-                        R.string.number_of_songs_downloaded,
+                    context.resources.getQuantityString(
+                        R.plurals.number_of_songs_downloaded,
+                        totalSongs,
                         downloadedSongs,
                         totalSongs
                     )

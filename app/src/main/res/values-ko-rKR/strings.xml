@@ -9,7 +9,9 @@
     <string name="empty_playlist">재생 목록에 노래 없음</string>
     <string name="play">재생</string>
     <string name="shuffle">셔플</string>
-    <string name="songs">%1$d 곡</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d 곡</item>
+    </plurals>
     <string name="error">오류가 발생했습니다</string>
     <string name="previous">이전의</string>
     <string name="next">다음 곡</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">앱은 이미 최신 버전입니다!</string>
     <string name="update_check_failed">업데이트 확인 중 문제가 발생했습니다</string>
     <string name="github_rate_limit_retry">GitHub API rate limited. Retry in %1$s.</string>
-    <string name="minutes">%1$d 분</string>
-    <string name="seconds">%1$d 초</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d 분</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d 초</item>
+    </plurals>
     <string name="update_available">업데이트가 있습니다</string>
     <string name="new_version_body">새 버전이 있습니다. (%1$s)</string>
     <string name="log_out">로그아웃</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Failed to download %1$s - %2$s</string>
     <string name="download_finished">Download finished</string>
     <string name="playlist_downloaded">Playlist downloaded</string>
-    <string name="number_of_songs_downloaded">%1$d of %2$d songs downloaded</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d of %2$d songs downloaded</item>
+    </plurals>
     <string name="download_canceled">Download canceled</string>
     <string name="failed_to_download_playlist">Failed to download %1$s</string>
     <string name="playlist_progress_name">Playlist Download Progress</string>
     <string name="playlist_progress_description">Shows live progress and completion notifications for playlist downloads</string>
     <string name="song_alerts_name">Song Download Alerts</string>
     <string name="song_alerts_description">Notifies about individual song download issues during playlist downloads</string>
-    <string name="short_minutes">%1$d 분</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d 분</item>
+    </plurals>
     <string name="download_on_metered_title">Download on Mobile Data</string>
     <string name="download_on_metered_description">Allows downloading songs and playlists using your mobile data plan</string>
     <string name="offline_mode_title">Offline Mode</string>

@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -120,7 +121,7 @@ fun PlaylistInfo(
 
                 Text(
                     text = if (songsCount > 0) {
-                        stringResource(R.string.songs, songsCount)
+                        pluralStringResource(R.plurals.songs, songsCount, songsCount)
                     } else {
                         ""
                     },

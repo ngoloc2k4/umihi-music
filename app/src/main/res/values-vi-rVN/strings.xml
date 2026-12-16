@@ -9,7 +9,9 @@
     <string name="empty_playlist">Không có bài hát nào trong danh sách phát</string>
     <string name="play">Phát</string>
     <string name="shuffle">Ngẫu nhiên</string>
-    <string name="songs">%1$d bài hát</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d bài hát</item>
+    </plurals>
     <string name="error">Lỗi</string>
     <string name="previous">Trước</string>
     <string name="next">Tiếp theo</string>
@@ -19,7 +21,7 @@
     <string name="error_details">Chi tiết lỗi</string>
     <string name="user_error_request">Vui lòng báo cáo sự cố này bằng cách tạo vấn đề trên GitHub hoặc đăng bài trong kênh Discord của Umihi Music.\nHãy chắc chắn bao gồm nhật ký từ nút \'Chi tiết lỗi\'.</string>
     <string name="close">Đóng</string>
-    <string name="collapse_player">Collapse player</string>
+    <string name="collapse_player">Thu gọn trình phát</string>
     <string name="copy_logs">Sao chép nhật ký</string>
     <string name="copied">Đã sao chép</string>
     <string name="view_details">Xem Chi tiết</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">Ứng dụng này đã được cập nhật!</string>
     <string name="update_check_failed">Lỗi khi kiểm tra cập nhật</string>
     <string name="github_rate_limit_retry">Giới hạn số lần sử dụng API GitHub. Thử lại trong %1$s.</string>
-    <string name="minutes">%1$d phút</string>
-    <string name="seconds">%1$d giây</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d phút</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d giây</item>
+    </plurals>
     <string name="update_available">Bản cập nhật có sẵn</string>
     <string name="new_version_body">Một phiên bản mới có sẵn. (%1$s)</string>
     <string name="log_out">Đăng Xuất</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">Tải xuống thất bại %1$s - %2$s</string>
     <string name="download_finished">Tải xuống hoàn tất</string>
     <string name="playlist_downloaded">Đã tải xuống danh sách phát</string>
-    <string name="number_of_songs_downloaded">%1$d trong số %2$d bài hát đã được tải xuống</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">%1$d trong số %2$d bài hát đã được tải xuống</item>
+    </plurals>
     <string name="download_canceled">Đã hủy tải xuống</string>
     <string name="failed_to_download_playlist">Tải xuống thất bại %1$s</string>
     <string name="playlist_progress_name">Tiến trình tải xuống danh sách phát</string>
     <string name="playlist_progress_description">Hiển thị tiến độ trực tiếp và thông báo hoàn thành tải xuống danh sách phát</string>
     <string name="song_alerts_name">Thông báo tải bài hát</string>
     <string name="song_alerts_description">Thông báo về các sự cố khi tải xuống từng bài hát riêng lẻ trong quá trình tải xuống danh sách phát</string>
-    <string name="short_minutes">%1$d phút</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d phút</item>
+    </plurals>
     <string name="download_on_metered_title">Tải xuống bằng dữ liệu di động</string>
     <string name="download_on_metered_description">Cho phép tải xuống các bài hát và danh sách phát bằng dữ liệu di động</string>
     <string name="offline_mode_title">Chế độ ngoại tuyến</string>

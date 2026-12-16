@@ -9,7 +9,9 @@
     <string name="empty_playlist">播放清單內沒有歌曲</string>
     <string name="play">播放</string>
     <string name="shuffle">隨機</string>
-    <string name="songs">%1$d首歌曲</string>
+    <plurals name="songs">
+        <item quantity="other">%1$d首歌曲</item>
+    </plurals>
     <string name="error">錯誤</string>
     <string name="previous">上一首</string>
     <string name="next">下一首</string>
@@ -46,8 +48,12 @@
     <string name="up_to_date_message">已更新到最新版！</string>
     <string name="update_check_failed">無法檢查更新</string>
     <string name="github_rate_limit_retry">已達 GitHub API 請求上限。請待 %1$s 之後再重試。</string>
-    <string name="minutes">%1$d 分鐘</string>
-    <string name="seconds">%1$d 秒</string>
+    <plurals name="minutes">
+        <item quantity="other">%1$d 分鐘</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
     <string name="update_available">新版本可用</string>
     <string name="new_version_body">有更新推出。（%1$s）</string>
     <string name="log_out">登出</string>
@@ -136,14 +142,18 @@
     <string name="failed_to_download_song">%1$s - %2$s 下載失敗</string>
     <string name="download_finished">下載完成</string>
     <string name="playlist_downloaded">播放清單下載完成</string>
-    <string name="number_of_songs_downloaded">已下載 %2$d 當中的 %1$d 首歌曲</string>
+    <plurals name="number_of_songs_downloaded">
+        <item quantity="other">已下載 %2$d 當中的 %1$d 首歌曲</item>
+    </plurals>
     <string name="download_canceled">已取消下載</string>
     <string name="failed_to_download_playlist">%1$s 下載失敗</string>
     <string name="playlist_progress_name">播放清單下載進度</string>
     <string name="playlist_progress_description">顯示播放清單下載的即時進度和完成通知</string>
     <string name="song_alerts_name">歌曲下載提醒</string>
     <string name="song_alerts_description">在播放清單下載過程中，通知使用者個別歌曲的下載問題</string>
-    <string name="short_minutes">%1$d 分</string>
+    <plurals name="short_minutes">
+        <item quantity="other">%1$d 分</item>
+    </plurals>
     <string name="download_on_metered_title">用行動數據連線下載</string>
     <string name="download_on_metered_description">允許使用行動數據連線的流量來下載歌曲和播放清單</string>
     <string name="offline_mode_title">Offline Mode</string>
