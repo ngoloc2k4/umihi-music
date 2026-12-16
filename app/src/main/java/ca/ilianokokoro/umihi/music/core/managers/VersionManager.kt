@@ -120,13 +120,13 @@ object VersionManager {
                 val formattedTime = if (e.retryAfterSeconds >= 60) {
                     context.resources.getQuantityString(
                         R.plurals.minutes,
-                        e.retryAfterSeconds / 60,
+                        (e.retryAfterSeconds / 60).toInt(),
                         e.retryAfterSeconds / 60
                     )
                 } else {
                     context.resources.getQuantityString(
                         R.plurals.seconds,
-                        e.retryAfterSeconds,
+                        e.retryAfterSeconds.toInt(),
                         e.retryAfterSeconds
                     )
                 }
