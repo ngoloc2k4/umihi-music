@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.WebView.Light" parent="Theme.UmihiMusic">
+    <style name="Theme.WebView.Light" parent="Theme.UniverseMusic">
         <item name="android:isLightTheme">true</item>
     </style>
 
-    <style name="Theme.WebView.Dark" parent="Theme.UmihiMusic">
+    <style name="Theme.WebView.Dark" parent="Theme.UniverseMusic">
         <item name="android:isLightTheme">false</item>
     </style>
 </resources>

@@ -1,9 +1,9 @@
-# Contributing to Umihi Music (ngoloc2k4 fork)
+# Contributing to Universe Music (ngoloc2k4 fork)
 
-This is a personal fork of
-[ilianoKokoro/umihi-music](https://github.com/ilianoKokoro/umihi-music)
-(GPL-3.0). Upstream credit and license stay intact; fork-specific
-changes land here first and may be proposed upstream when they fit.
+Universe Music is an independent project originally based on
+[Umihi Music](https://github.com/ilianoKokoro/umihi-music) by ilianoKokoro
+(GPL-3.0). Original credit and the GPL-3.0 license stay intact; development
+continues independently here.
 
 ## Ground rules
 

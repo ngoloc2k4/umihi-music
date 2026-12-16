@@ -73,7 +73,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
         with:
-          name: umihi-debug-${{ github.sha }}
+          name: universe-debug-${{ github.sha }}
           path: app/build/outputs/apk/standalone/debug/*.apk
           if-no-files-found: error
           retention-days: 7

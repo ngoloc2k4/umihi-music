@@ -9,9 +9,9 @@ from urllib.request import Request, urlopen
 import re
 
 BASE_URL = "https://fonts.gstatic.com/render/v1"
-PACKAGE = "ca.ilianokokoro.umihi.music.ui.icons"
+PACKAGE = "vn.lobie.universemusic.ui.icons"
 
-OUTPUT_DIR = Path("app/src/main/java/ca/ilianokokoro/umihi/music/ui/icons")
+OUTPUT_DIR = Path("app/src/main/java/vn/lobie/universemusic/ui/icons")
 
 
 def to_snake_case(name: str) -> str:

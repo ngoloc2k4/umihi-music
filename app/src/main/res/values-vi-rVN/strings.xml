@@ -19,7 +19,7 @@
     <string name="error_screen_title">Một lỗi đã xảy ra</string>
     <string name="restart_application">Khởi động lại ứng dụng</string>
     <string name="error_details">Chi tiết lỗi</string>
-    <string name="user_error_request">Vui lòng báo cáo sự cố này bằng cách tạo vấn đề trên GitHub hoặc đăng bài trong kênh Discord của Umihi Music.\nHãy chắc chắn bao gồm nhật ký từ nút \'Chi tiết lỗi\'.</string>
+    <string name="user_error_request">Vui lòng báo cáo sự cố này bằng cách tạo vấn đề trên GitHub hoặc đăng bài trong kênh Discord của Universe Music.\nHãy chắc chắn bao gồm nhật ký từ nút \'Chi tiết lỗi\'.</string>
     <string name="close">Đóng</string>
     <string name="collapse_player">Thu gọn trình phát</string>
     <string name="copy_logs">Sao chép nhật ký</string>

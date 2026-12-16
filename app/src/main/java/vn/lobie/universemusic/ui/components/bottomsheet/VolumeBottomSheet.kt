@@ -1,0 +1,159 @@
+package vn.lobie.universemusic.ui.components.bottomsheet
+
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.rememberSliderState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import vn.lobie.universemusic.R
+import vn.lobie.universemusic.core.Constants
+import vn.lobie.universemusic.ui.components.SheetHeader
+import vn.lobie.universemusic.ui.components.materialu.MaterialUButton
+import vn.lobie.universemusic.ui.components.materialu.MaterialUButtonSize
+import vn.lobie.universemusic.ui.components.materialu.MaterialUButtonVariant
+import vn.lobie.universemusic.ui.icons.volume_up
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun VolumeBottomSheet(
+    changeVisibility: (Boolean) -> Unit,
+    currentVolume: Int,
+    onVolumeChange: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val sheetState =
+        rememberBottomSheetState(
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+            initialValue = SheetValue.Hidden
+        )
+    val scope = rememberCoroutineScope()
+    val haptic = LocalHapticFeedback.current
+
+    val sliderState = rememberSliderState(
+        value = currentVolume.toFloat(),
+        trackRange = Constants.Player.Volume.MIN_PERCENT.toFloat()..Constants.Player.Volume.MAX_PERCENT.toFloat(),
+        steps = 0,
+    )
+
+    val isBoosted = sliderState.value > Constants.Player.Volume.BOOST_THRESHOLD
+
+    val accentColor by animateColorAsState(
+        targetValue = if (isBoosted) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+        label = "VolumeAccentColor"
+    )
+
+    ModalBottomSheet(
+        onDismissRequest = {
+            scope.launch { sheetState.hide() }.invokeOnCompletion {
+                changeVisibility(false)
+            }
+        },
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = modifier
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            // Header
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                SheetHeader(
+                    icon = volume_up,
+                    title = stringResource(R.string.volume),
+                    modifier = Modifier.weight(1f),
+                    tint = accentColor,
+                )
+
+                Text(
+                    text = "${sliderState.value.roundToInt()}%",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = accentColor
+                )
+
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // Slider
+            Slider(
+                state = sliderState,
+                onValueChange = { newValue ->
+                    val rounded = newValue.roundToInt()
+                    if (Constants.Player.Volume.PRESETS.contains(rounded) && sliderState.value.roundToInt() != rounded) {
+                        haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                    }
+                    sliderState.value = newValue
+                    onVolumeChange(rounded)
+                },
+                colors = SliderDefaults.colors(
+                    thumbColor = accentColor,
+                    activeTrackColor = accentColor,
+                    inactiveTrackColor = MaterialTheme.colorScheme.surfaceVariant
+                ),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Quick Preset Buttons
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                val presets = Constants.Player.Volume.PRESETS.map { it to "$it%" }
+
+                presets.forEach { (percent, label) ->
+                    val isSelected = sliderState.value.roundToInt() == percent
+
+                    MaterialUButton(
+                        size = MaterialUButtonSize.ExtraSmall,
+                        variant = when {
+                            isSelected -> MaterialUButtonVariant.Filled
+                            else -> MaterialUButtonVariant.Tonal
+                        },
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                            sliderState.value = percent.toFloat()
+                            onVolumeChange(percent)
+                        },
+                        text = label
+                    )
+                }
+            }
+        }
+    }
+}

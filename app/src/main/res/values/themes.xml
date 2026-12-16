@@ -4,8 +4,8 @@
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splashBackground</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/icon_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.UmihiMusic</item>
+        <item name="postSplashScreenTheme">@style/Theme.UniverseMusic</item>
     </style>
 
-    <style name="Theme.UmihiMusic" parent="android:Theme.Material.NoActionBar" />
+    <style name="Theme.UniverseMusic" parent="android:Theme.Material.NoActionBar" />
 </resources>
