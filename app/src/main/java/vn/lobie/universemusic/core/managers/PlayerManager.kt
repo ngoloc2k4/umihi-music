@@ -102,8 +102,10 @@ object PlayerManager {
      * untouched, so the switch does not stutter.
      */
     fun setVideoMode(enabled: Boolean) {
+        if (_videoMode.value == enabled) return
         _videoMode.value = enabled
         applyVideoTrackSelection()
+        rebuildCurrentSource()
     }
 
     fun setVideoQuality(quality: VideoQuality) {

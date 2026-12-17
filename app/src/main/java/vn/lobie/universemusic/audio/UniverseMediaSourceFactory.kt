@@ -70,14 +70,26 @@ class UniverseMediaSourceFactory(
         val song = Song.createFromYoutubeUrl(uri)
 
         fun source(kind: String): MediaSource {
+            // Child items must carry the song metadata: ExoPlayer
+            // reports the merged source's first child as the
+            // current item, so blank children blanked the player,
+            // queue, mini player and lock screen.
             val item = MediaItem.Builder()
                 .setUri(uri)
+                .setMediaId(mediaItem.mediaId)
+                .setMediaMetadata(mediaItem.mediaMetadata)
                 .setCustomCacheKey("${song.youtubeId}-$kind")
                 .build()
             return progressiveFactory.createMediaSource(item)
         }
 
-        return MergingMediaSource(source("audio"), source("video"))
+        // Music-only: do not even open the video stream.
+        // Toggling video on rebuilds the current source.
+        return if (PlayerManager.videoMode.value) {
+            MergingMediaSource(source("audio"), source("video"))
+        } else {
+            source("audio")
+        }
     }
 
     /**
