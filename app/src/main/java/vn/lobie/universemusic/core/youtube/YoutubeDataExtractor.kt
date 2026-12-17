@@ -1283,6 +1283,130 @@ object YoutubeDataExtractor {
         return ""
     }
 
+    /**
+     * Audio + video renditions for seamless music/video switching.
+     * Downloaded songs return their local file as audio-only.
+     */
+    suspend fun getSongStreams(context: Context, song: Song): StreamFormats {
+        val localSongRepository = AppDatabase.getInstance(context).songRepository()
+        val savedSong = runCatching { localSongRepository.getSong(song.youtubeId) }
+            .getOrNull()
+        if (savedSong?.audioFilePath != null) {
+            return StreamFormats(audioUrl = savedSong.audioFilePath, videos = emptyList())
+        }
+
+        resolveAnonymousStreamFormats(song.youtubeId)?.let { formats ->
+            localSongRepository.setStreamUrl(
+                songId = song.youtubeId,
+                streamUrl = formats.audioUrl
+            )
+            return formats
+        }
+
+        printd("${song.youtubeId} : Falling back to NewPipe for streams")
+        return withContext(Dispatchers.IO) { resolveNewPipeStreamFormats(song) }
+    }
+
+    private suspend fun resolveAnonymousStreamFormats(
+        videoId: String,
+    ): StreamFormats? = withContext(Dispatchers.IO) {
+        val softCap = Constants.YoutubeApi.SOFT_TRIES_PER_CLIENT
+        val hardCap = Constants.YoutubeApi.HARD_TRIES_PER_CLIENT
+        for (client in Constants.YoutubeApi.Client.FALLBACK_ORDER) {
+            var hardTries = 0
+            var softTries = 0
+            while (hardTries < hardCap && softTries < softCap) {
+                val previousVisitorData = visitorData
+                try {
+                    val response = YoutubeApiClient.getPlayerInfo(
+                        videoId = videoId,
+                        client = client,
+                        visitorData = visitorData,
+                    )
+                    val formats = parseStreamFormats(response)
+                    if (formats != null && isYoutubeUrlValid(formats.audioUrl)) {
+                        return@withContext formats
+                    }
+                    throw Exception("No usable stream formats")
+                } catch (ex: Exception) {
+                    hardTries++
+                    if (previousVisitorData != visitorData) continue
+                    softTries++
+                    printe("[${client.getClientName()}] ${ex.message}")
+                }
+            }
+        }
+        null
+    }
+
+    internal fun parseStreamFormats(text: String): StreamFormats? {
+        val root = Json.parseToJsonElement(text).jsonObject
+        root["responseContext"]?.safeObject()
+            ?.get("visitorData")?.jsonPrimitive?.contentOrNull
+            ?.let { if (it != visitorData) visitorData = it }
+
+        val adaptive = root["streamingData"]?.safeObject()
+            ?.get("adaptiveFormats")?.safeArray() ?: return null
+        val formats = adaptive.mapNotNull { it.safeObject() }
+            .filter { it["url"]?.jsonPrimitive?.contentOrNull?.isNotBlank() == true }
+
+        val audioUrl = formats
+            .filter {
+                it["mimeType"]?.jsonPrimitive?.contentOrNull
+                    ?.startsWith("audio/", ignoreCase = true) == true
+            }
+            .maxByOrNull { it["bitrate"]?.jsonPrimitive?.intOrNull ?: 0 }
+            ?.get("url")?.jsonPrimitive?.contentOrNull ?: return null
+
+        val videos = formats
+            .filter {
+                it["mimeType"]?.jsonPrimitive?.contentOrNull
+                    ?.startsWith("video/", ignoreCase = true) == true
+            }
+            .mapNotNull { format ->
+                val height = format["height"]?.jsonPrimitive?.intOrNull
+                    ?: return@mapNotNull null
+                VideoRendition(
+                    height = height,
+                    width = format["width"]?.jsonPrimitive?.intOrNull ?: 0,
+                    bitrate = format["bitrate"]?.jsonPrimitive?.intOrNull ?: 0,
+                    mimeType = format["mimeType"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                    url = format["url"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                )
+            }
+
+        return StreamFormats(
+            audioUrl = audioUrl,
+            videos = StreamFormats.selectRenditions(videos),
+        )
+    }
+
+    private fun resolveNewPipeStreamFormats(song: Song): StreamFormats {
+        val extractor = ServiceList.YouTube.getStreamExtractor(song.youtubeUrl)
+        extractor.fetchPage()
+        val audioUrl = extractor.audioStreams
+            .filter { it.content.isNotBlank() }
+            .maxByOrNull { it.averageBitrate }
+            ?.content ?: error("No valid audio streams found")
+        val videos = extractor.videoOnlyStreams
+            .filter { it.content.isNotBlank() }
+            .mapNotNull { stream ->
+                val height = Regex("""(\d+)p""").find(stream.resolution)
+                    ?.groupValues?.get(1)?.toIntOrNull() ?: return@mapNotNull null
+                VideoRendition(
+                    height = height,
+                    width = 0,
+                    bitrate = stream.bitrate,
+                    mimeType = stream.format?.mimeType.orEmpty(),
+                    url = stream.content,
+                )
+            }
+        return StreamFormats(
+            audioUrl = audioUrl,
+            videos = StreamFormats.selectRenditions(videos),
+        )
+    }
+
     private suspend fun getSongUrlFromYoutube(
         song: Song,
         retries: Int = Constants.YoutubeApi.RETRY_COUNT

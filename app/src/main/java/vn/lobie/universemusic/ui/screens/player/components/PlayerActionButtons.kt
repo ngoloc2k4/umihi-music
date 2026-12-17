@@ -1,6 +1,8 @@
 package vn.lobie.universemusic.ui.screens.player.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,6 +31,11 @@ import vn.lobie.universemusic.core.managers.PlayerManager
 import vn.lobie.universemusic.ui.components.materialu.dropdown.DropdownItem
 import vn.lobie.universemusic.ui.components.materialu.dropdown.MaterialUDropdownItem
 import vn.lobie.universemusic.ui.icons.lyrics
+import vn.lobie.universemusic.ui.icons.music_video
+import vn.lobie.universemusic.models.enums.VideoQuality
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import vn.lobie.universemusic.ui.icons.more_vert
 import vn.lobie.universemusic.ui.icons.queue_music
 import vn.lobie.universemusic.ui.icons.repeat
@@ -403,6 +410,82 @@ fun PlayerActionButtons(
                                 text = stringResource(R.string.lyrics),
                                 icon = lyrics,
                                 onClick = onToggleLyrics,
+                            ),
+                            index = 0,
+                            count = 1,
+                            onDismissRequest = { menuState.dismiss() },
+                        )
+                    },
+                )
+
+                // Video mode + quality
+                customItem(
+                    buttonGroupContent = {
+                        val videoMode by PlayerManager.videoMode.collectAsState()
+                        val videoQuality by PlayerManager.videoQuality.collectAsState()
+                        var qualityMenuOpen by remember { mutableStateOf(false) }
+                        Box {
+                            FilledIconToggleButton(
+                                checked = videoMode,
+                                onCheckedChange = { enabled ->
+                                    PlayerManager.setVideoMode(enabled)
+                                },
+                                shapes = IconButtonDefaults.toggleableShapes(
+                                    shape = ButtonGroupDefaults.connectedMiddleButtonPressShape,
+                                    pressedShape = ButtonGroupDefaults.connectedMiddleButtonPressShape,
+                                    checkedShape = ButtonGroupDefaults.connectedMiddleButtonPressShape,
+                                ),
+                                colors = IconButtonDefaults.filledIconToggleButtonColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                    contentColor = MaterialTheme.colorScheme.onSurface,
+                                ),
+                                modifier = Modifier.size(buttonSize),
+                            ) {
+                                Icon(
+                                    imageVector = music_video,
+                                    contentDescription = stringResource(R.string.video_mode),
+                                    modifier = Modifier.size(iconSize),
+                                )
+                            }
+                            if (videoMode) {
+                                FilledIconButton(
+                                    onClick = { qualityMenuOpen = true },
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .size(28.dp),
+                                ) {
+                                    Text(
+                                        text = videoQuality.label,
+                                        style = MaterialTheme.typography.labelSmall,
+                                    )
+                                }
+                            }
+                            androidx.compose.material3.DropdownMenu(
+                                expanded = qualityMenuOpen,
+                                onDismissRequest = { qualityMenuOpen = false },
+                            ) {
+                                VideoQuality.entries.forEach { quality ->
+                                    androidx.compose.material3.DropdownMenuItem(
+                                        text = { Text(quality.label) },
+                                        onClick = {
+                                            PlayerManager.setVideoQuality(quality)
+                                            qualityMenuOpen = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    },
+                    menuContent = { menuState ->
+                        MaterialUDropdownItem(
+                            item = DropdownItem(
+                                text = stringResource(R.string.video_mode),
+                                icon = music_video,
+                                onClick = {
+                                    PlayerManager.setVideoMode(
+                                        !PlayerManager.videoMode.value
+                                    )
+                                },
                             ),
                             index = 0,
                             count = 1,

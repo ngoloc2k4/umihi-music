@@ -29,6 +29,17 @@ import vn.lobie.universemusic.models.Song
 import vn.lobie.universemusic.ui.components.LoadingAnimation
 import vn.lobie.universemusic.ui.screens.player.LyricsState
 import vn.lobie.universemusic.ui.screens.player.Thumbnail
+import android.view.SurfaceView
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
+import vn.lobie.universemusic.core.managers.PlayerManager
 
 @Composable
 fun TopPlayer(
@@ -58,12 +69,15 @@ fun TopPlayer(
             label = "topPlayerHeight"
         )
 
+        val videoMode by PlayerManager.videoMode.collectAsState()
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(height)
         ) {
-            if (!isLyricsShown) {
+            if (!isLyricsShown && videoMode) {
+                VideoSurface(modifier = Modifier.fillMaxSize())
+            } else if (!isLyricsShown) {
                 Thumbnail(
                     href = currentSong?.thumbnailHref.toString(),
                     modifier = Modifier.fillMaxSize()
@@ -102,5 +116,48 @@ fun TopPlayer(
                 }
             }
         }
+    }
+}
+
+/**
+ * Attaches the session player's video output to a SurfaceView.
+ * Detaching on dispose keeps audio playing in music-only mode.
+ */
+@Composable
+private fun VideoSurface(modifier: Modifier = Modifier) {
+    val controller by PlayerManager.controllerState.collectAsState()
+    var aspectRatio by androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableFloatStateOf(16f / 9f)
+    }
+
+    DisposableEffect(controller) {
+        val player = controller
+        val listener = object : Player.Listener {
+            override fun onVideoSizeChanged(videoSize: VideoSize) {
+                if (videoSize.width > 0 && videoSize.height > 0) {
+                    aspectRatio = videoSize.width.toFloat() / videoSize.height
+                }
+            }
+        }
+        player?.addListener(listener)
+        onDispose { player?.removeListener(listener) }
+    }
+
+    Box(
+        modifier = modifier.background(androidx.compose.ui.graphics.Color.Black),
+        contentAlignment = Alignment.Center,
+    ) {
+        AndroidView(
+            factory = { context -> SurfaceView(context) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(aspectRatio),
+            update = { surfaceView ->
+                controller?.setVideoSurfaceView(surfaceView)
+            },
+            onRelease = { surfaceView ->
+                controller?.clearVideoSurfaceView(surfaceView)
+            },
+        )
     }
 }

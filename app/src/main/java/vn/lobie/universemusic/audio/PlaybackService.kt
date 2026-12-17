@@ -85,7 +85,8 @@ class PlaybackService : MediaLibraryService() {
             .setCache(ExoCache.getInstance(applicationContext).cache)
             .setUpstreamDataSourceFactory(defaultDataSourceFactory)
             .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
-        val resolvingFactory = YoutubeDataSourceFactory(application, cacheDataSourceFactory)
+        val mediaSourceFactory =
+            UniverseMediaSourceFactory(application, cacheDataSourceFactory)
 
         val audioOffloadPreferences =
             TrackSelectionParameters.AudioOffloadPreferences.Builder()
@@ -104,7 +105,7 @@ class PlaybackService : MediaLibraryService() {
             .setWakeMode(C.WAKE_MODE_NETWORK)
             .setHandleAudioBecomingNoisy(true)
             .setDeviceVolumeControlEnabled(true)
-            .setMediaSourceFactory(DefaultMediaSourceFactory(resolvingFactory))
+            .setMediaSourceFactory(mediaSourceFactory)
             .build()
 
         player.preloadConfiguration =
@@ -139,6 +140,10 @@ class PlaybackService : MediaLibraryService() {
             player.trackSelectionParameters
                 .buildUpon()
                 .setAudioOffloadPreferences(audioOffloadPreferences)
+                // Music-only by default: the merged source carries
+                // video renditions, but a disabled video track is
+                // neither selected nor downloaded until video mode.
+                .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
                 .build()
 
         serviceScope.launch {
