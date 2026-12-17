@@ -107,8 +107,27 @@ object PlayerManager {
     }
 
     fun setVideoQuality(quality: VideoQuality) {
+        if (_videoQuality.value == quality) return
         _videoQuality.value = quality
         applyVideoTrackSelection()
+        rebuildCurrentSource()
+    }
+
+    /**
+     * The merged source carries one video rendition, so a quality
+     * change rebuilds the current item at the same position. The
+     * audio comes back from cache, so the switch is brief.
+     */
+    private fun rebuildCurrentSource() {
+        val controller = currentController ?: return
+        val index = controller.currentMediaItemIndex
+        val item = controller.currentMediaItem ?: return
+        val position = controller.currentPosition
+        val wasPlaying = controller.isPlaying
+        controller.replaceMediaItem(index, item)
+        controller.seekTo(index, position)
+        controller.prepare()
+        if (wasPlaying) controller.play()
     }
 
     private fun applyVideoTrackSelection() {
