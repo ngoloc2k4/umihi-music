@@ -26,12 +26,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import vn.lobie.universemusic.BuildConfig
 import vn.lobie.universemusic.R
 import vn.lobie.universemusic.core.Constants
 import vn.lobie.universemusic.core.DiagnosticLog
+import vn.lobie.universemusic.core.DiagnosticLogServer
 import vn.lobie.universemusic.core.helpers.UniverseHelper.usedFraction
 import vn.lobie.universemusic.core.managers.VersionManager
 import vn.lobie.universemusic.data.repositories.DatastoreRepository.PreferenceKeys
@@ -188,6 +190,19 @@ fun SettingsScreen(
                                 leadingIcon = text_snippet,
                                 onClick = {
                                     settingsViewModel.updateShowDiagnosticsLogsSheet(true)
+                                }
+                            )
+                            SettingSpacer()
+                            val logServerUrl by DiagnosticLogServer.url
+                                .collectAsStateWithLifecycle()
+                            BooleanSettingItem(
+                                title = stringResource(R.string.live_log_server),
+                                subtitle = logServerUrl
+                                    ?: stringResource(R.string.live_log_server_subtitle),
+                                leadingIcon = text_snippet,
+                                value = logServerUrl != null,
+                                onToggle = { enabled ->
+                                    DiagnosticLogServer.setEnabled(application, enabled)
                                 }
                             )
                         }

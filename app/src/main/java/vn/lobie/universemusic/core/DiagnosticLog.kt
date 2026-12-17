@@ -61,6 +61,15 @@ object DiagnosticLog {
         }
     }
 
+    fun readAll(): String {
+        if (!::logFile.isInitialized || !logFile.exists()) return ""
+        return try {
+            logFile.readText()
+        } catch (_: Exception) {
+            ""
+        }
+    }
+
     fun getLastLines(lineCount: Int = 200): String {
         if (!::logFile.isInitialized || !logFile.exists()) {
             return ""
