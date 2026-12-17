@@ -22,6 +22,7 @@ import vn.lobie.universemusic.extensions.toSong
 import vn.lobie.universemusic.models.PlaybackAudioInfo
 import vn.lobie.universemusic.models.Playlist
 import vn.lobie.universemusic.models.Song
+import vn.lobie.universemusic.models.enums.VideoQuality
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.MoreExecutors
 import kotlinx.coroutines.CoroutineScope
@@ -88,6 +89,43 @@ object PlayerManager {
 
     private val _sleepTimerRemainingSeconds = MutableStateFlow<Long?>(null)
     val sleepTimerRemainingSeconds: StateFlow<Long?> = _sleepTimerRemainingSeconds.asStateFlow()
+
+    private val _videoMode = MutableStateFlow(false)
+    val videoMode: StateFlow<Boolean> = _videoMode.asStateFlow()
+
+    private val _videoQuality = MutableStateFlow(VideoQuality.AUTO)
+    val videoQuality: StateFlow<VideoQuality> = _videoQuality.asStateFlow()
+
+    /**
+     * Music-only <-> video is a track-selection change on the same
+     * merged source and timeline: position and audio continue
+     * untouched, so the switch does not stutter.
+     */
+    fun setVideoMode(enabled: Boolean) {
+        _videoMode.value = enabled
+        applyVideoTrackSelection()
+    }
+
+    fun setVideoQuality(quality: VideoQuality) {
+        _videoQuality.value = quality
+        applyVideoTrackSelection()
+    }
+
+    private fun applyVideoTrackSelection() {
+        val controller = currentController ?: return
+        val quality = _videoQuality.value
+        controller.trackSelectionParameters =
+            controller.trackSelectionParameters.buildUpon()
+                .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, !_videoMode.value)
+                .apply {
+                    if (quality == VideoQuality.AUTO) {
+                        clearVideoSizeConstraints()
+                    } else {
+                        setMaxVideoSize(Int.MAX_VALUE, quality.maxHeight)
+                    }
+                }
+                .build()
+    }
 
     private val _playbackSpeed = MutableStateFlow(1.0f)
     val playbackSpeed: StateFlow<Float> = _playbackSpeed.asStateFlow()
