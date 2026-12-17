@@ -427,6 +427,15 @@ object YoutubeApiClient {
         )
     }
 
+    /** Unfiltered YouTube Music search: top result card + shelves, like the YTM app. */
+    suspend fun searchAll(query: String): String {
+        return requestWithContext(
+            url = Constants.YoutubeApi.Search.URL,
+            idName = "query",
+            id = query
+        )
+    }
+
     /** Regular YouTube search (WEB client): videos not on YouTube Music. */
     suspend fun searchRegular(query: String): String {
         return requestWithContext(

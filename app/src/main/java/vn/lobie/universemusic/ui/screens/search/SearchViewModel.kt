@@ -68,6 +68,10 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
     }
 
 
+    fun setFilter(filter: SearchFilter) {
+        _uiState.update { it.copy(filter = filter) }
+    }
+
     fun downloadSong(song: Song) {
         viewModelScope.launch {
             val settings = datastoreRepository.getSettings()
