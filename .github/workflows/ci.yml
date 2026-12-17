@@ -1,4 +1,4 @@
-# CI cho fork ngoloc2k4/umihi-music.
+# CI cho fork ngoloc2k4/universe-music.
 # Kiem tra moi pull request truoc khi merge; tach han khoi
 # build-release.yml (workflow do chi lo ky + phat hanh).
 # Khong can secret: build debug dung key debug mac dinh cua Android.

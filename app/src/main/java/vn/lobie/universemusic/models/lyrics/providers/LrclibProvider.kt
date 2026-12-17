@@ -121,7 +121,7 @@ class LrcLibProvider(
 
     companion object {
         private const val USER_AGENT =
-            "Universe Music v${BuildConfig.VERSION_NAME} (https://github.com/ngoloc2k4/umihi-music)"
+            "Universe Music v${BuildConfig.VERSION_NAME} (https://github.com/ngoloc2k4/universe-music)"
         private val GET_URL = "https://lrclib.net/api/get".toHttpUrl()
         private val SEARCH_URL = "https://lrclib.net/api/search".toHttpUrl()
         private const val PARAM_TRACK = "track_name"
