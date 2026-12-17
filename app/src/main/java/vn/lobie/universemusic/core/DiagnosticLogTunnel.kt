@@ -93,55 +93,52 @@ object DiagnosticLogTunnel {
     }
 
     private fun runTunnel(tunnel: LocalTunnelResponse) {
-        val connections = (1..tunnel.max_conn_count.coerceIn(1, 4)).map {
-            Socket("localtunnel.me", tunnel.port)
-        }
-        sockets = connections
-        val workers = connections.map { remote ->
-            thread(isDaemon = true) { pipeConnection(remote) }
+        val workers = (1..tunnel.max_conn_count.coerceIn(1, 4)).map {
+            thread(isDaemon = true) {
+                // localtunnel sockets carry one connection each;
+                // replace the socket after every request.
+                while (running) {
+                    val remote = Socket("localtunnel.me", tunnel.port)
+                    sockets = sockets + remote
+                    try {
+                        pipeConnection(remote)
+                    } finally {
+                        sockets = sockets - remote
+                        runCatching { remote.close() }
+                    }
+                }
+            }
         }
         workers.forEach { it.join() }
         sockets = emptyList()
     }
 
-    /**
-     * One tunnel socket carries one HTTP request at a time: wait for
-     * bytes, connect to the local log server, pipe both ways until
-     * the local side closes, then keep the tunnel socket for the
-     * next request.
-     */
     private fun pipeConnection(remote: Socket) {
-        val buffer = ByteArray(16 * 1024)
-        try {
-            val remoteIn = remote.getInputStream()
-            val remoteOut = remote.getOutputStream()
-            while (running && !remote.isClosed) {
-                val first = remoteIn.read(buffer)
-                if (first < 0) break
-                Socket("127.0.0.1", DiagnosticLogServer.PORT).use { local ->
-                    val localOut = local.getOutputStream()
-                    localOut.write(buffer, 0, first)
-                    localOut.flush()
-                    val upstream = thread(isDaemon = true) {
-                        try {
-                            val localIn = local.getInputStream()
-                            while (true) {
-                                val read = localIn.read(buffer)
-                                if (read < 0) break
-                                remoteOut.write(buffer, 0, read)
-                                remoteOut.flush()
-                            }
-                        } catch (_: Exception) {
-                        }
+        val requestBuffer = ByteArray(16 * 1024)
+        val remoteIn = remote.getInputStream()
+        val remoteOut = remote.getOutputStream()
+        val first = remoteIn.read(requestBuffer)
+        if (first < 0) return
+        Socket("127.0.0.1", DiagnosticLogServer.PORT).use { local ->
+            val localOut = local.getOutputStream()
+            localOut.write(requestBuffer, 0, first)
+            localOut.flush()
+            val upstream = thread(isDaemon = true) {
+                val responseBuffer = ByteArray(16 * 1024)
+                try {
+                    val localIn = local.getInputStream()
+                    while (true) {
+                        val read = localIn.read(responseBuffer)
+                        if (read < 0) break
+                        remoteOut.write(responseBuffer, 0, read)
+                        remoteOut.flush()
                     }
-                    // The log server closes after each response
-                    // (Connection: close), which ends upstream.
-                    upstream.join(30_000)
+                } catch (_: Exception) {
                 }
             }
-        } catch (_: Exception) {
-        } finally {
-            runCatching { remote.close() }
+            // The log server closes after each response
+            // (Connection: close), which ends upstream.
+            upstream.join(30_000)
         }
     }
 }
