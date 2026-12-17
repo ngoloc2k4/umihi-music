@@ -17,6 +17,7 @@ import vn.lobie.universemusic.models.AddToPlaylistOption
 import vn.lobie.universemusic.models.PlaylistInfo
 import vn.lobie.universemusic.models.PlaylistType
 import vn.lobie.universemusic.models.Song
+import vn.lobie.universemusic.models.enums.SongSource
 import vn.lobie.universemusic.models.UniverseSettings
 import vn.lobie.universemusic.models.youtube.MixPage
 import kotlinx.coroutines.Dispatchers
@@ -735,6 +736,87 @@ object YoutubeDataExtractor {
                 ?: return emptyList()
 
         return songRendererList.mapNotNull { extractSong(it) }
+    }
+
+    /**
+     * Regular YouTube search results (videoRenderer). These are videos
+     * that may not be tagged or available on YouTube Music; playback
+     * still goes through the normal YouTube stream resolution.
+     */
+    fun extractRegularSearchResults(jsonString: String): List<Song> {
+        val json = Json.parseToJsonElement(jsonString).safeObject() ?: return emptyList()
+        val contents = json["contents"]?.safeObject()
+            ?.get("twoColumnSearchResultsRenderer")?.safeObject()
+            ?.get("primaryContents")?.safeObject()
+            ?.get("sectionListRenderer")?.safeObject()
+            ?.get("contents")?.safeArray() ?: return emptyList()
+
+        val songs = mutableListOf<Song>()
+        for (section in contents) {
+            val items = section.safeObject()
+                ?.get("itemSectionRenderer")?.safeObject()
+                ?.get("contents")?.safeArray() ?: continue
+            for (item in items) {
+                val renderer = item.safeObject()
+                    ?.get("videoRenderer")?.safeObject() ?: continue
+                val videoId = renderer["videoId"]?.jsonPrimitive?.contentOrNull
+                    ?: continue
+                val title = runsText(renderer["title"])
+                if (title.isBlank()) continue
+                val channel = runsText(
+                    renderer["ownerText"] ?: renderer["longBylineText"]
+                    ?: renderer["shortBylineText"]
+                )
+                val duration = renderer["lengthText"]?.safeObject()
+                    ?.get("simpleText")?.jsonPrimitive?.contentOrNull.orEmpty()
+                songs.add(
+                    Song(
+                        youtubeId = videoId,
+                        title = title,
+                        artists = channel.ifBlank { "YouTube" },
+                        duration = duration,
+                        thumbnailHref = getBestThumbnailUrl(renderer["thumbnail"]),
+                    ).apply { source = SongSource.YOUTUBE_VIDEO }
+                )
+            }
+        }
+        return songs
+    }
+
+    /** Invidious /api/v1/search?type=video results (backup source). */
+    fun extractInvidiousSearchResults(jsonString: String): List<Song> {
+        val array = Json.parseToJsonElement(jsonString).safeArray() ?: return emptyList()
+        return array.mapNotNull { item ->
+            val obj = item.safeObject() ?: return@mapNotNull null
+            if (obj["type"]?.jsonPrimitive?.contentOrNull != "video") {
+                return@mapNotNull null
+            }
+            val videoId = obj["videoId"]?.jsonPrimitive?.contentOrNull
+                ?: return@mapNotNull null
+            val title = obj["title"]?.jsonPrimitive?.contentOrNull.orEmpty()
+            if (title.isBlank()) return@mapNotNull null
+            val lengthSeconds = obj["lengthSeconds"]?.jsonPrimitive?.intOrNull ?: 0
+            val thumbnail = obj["videoThumbnails"]?.safeArray()
+                ?.lastOrNull()?.safeObject()
+                ?.get("url")?.jsonPrimitive?.contentOrNull.orEmpty()
+            Song(
+                youtubeId = videoId,
+                title = title,
+                artists = obj["author"]?.jsonPrimitive?.contentOrNull
+                    ?.ifBlank { "YouTube" } ?: "YouTube",
+                duration = if (lengthSeconds > 0) lengthSeconds.toTimeString() else "",
+                thumbnailHref = thumbnail,
+            ).apply { source = SongSource.INVIDIOUS }
+        }
+    }
+
+    private fun runsText(element: JsonElement?): String {
+        val obj = element?.safeObject() ?: return ""
+        obj["simpleText"]?.jsonPrimitive?.contentOrNull?.let { return it }
+        return obj["runs"]?.safeArray()
+            ?.mapNotNull { it.safeObject()?.get("text")?.jsonPrimitive?.contentOrNull }
+            ?.joinToString("")
+            .orEmpty()
     }
 
     fun extractMixPage(jsonString: String): MixPage {

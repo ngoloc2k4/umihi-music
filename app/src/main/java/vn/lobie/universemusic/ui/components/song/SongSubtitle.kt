@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import vn.lobie.universemusic.R
 import vn.lobie.universemusic.models.Song
+import vn.lobie.universemusic.models.enums.SongSource
 import vn.lobie.universemusic.ui.icons.download_for_offline
 
 
@@ -57,7 +58,16 @@ private val songInlineContent = mapOf(
 fun SongSubtitle(song: Song, modifier: Modifier = Modifier) {
     val dot = stringResource(R.string.dot)
 
-    val text = "${song.artists} $dot ${song.duration}"
+    val sourceLabel = when (song.source) {
+        SongSource.YOUTUBE_MUSIC -> null
+        SongSource.YOUTUBE_VIDEO -> stringResource(R.string.source_youtube)
+        SongSource.INVIDIOUS -> stringResource(R.string.source_invidious)
+    }
+    val text = buildString {
+        append(song.artists)
+        if (song.duration.isNotBlank()) append(" $dot ${song.duration}")
+        if (sourceLabel != null) append(" $dot $sourceLabel")
+    }
     val isDownloaded = song.downloaded
     val isExplicit = song.isExplicit
     val label = remember(text, isDownloaded, isExplicit) {

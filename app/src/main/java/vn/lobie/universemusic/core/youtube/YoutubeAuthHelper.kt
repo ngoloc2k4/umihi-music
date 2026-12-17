@@ -22,6 +22,7 @@ object YoutubeAuthHelper {
         settings: UniverseSettings?,
         client: JsonObject? = null,
         visitorData: String? = null,
+        params: String? = null,
     ): JsonObject {
         val clientToUse = client ?: Constants.YoutubeApi.Client.WEB_REMIX
 
@@ -48,8 +49,8 @@ object YoutubeAuthHelper {
             if (idName != null) {
                 put(idName, JsonPrimitive(id))
 
-                if (idName == "query") {
-                    put("params", JsonPrimitive(Constants.YoutubeApi.Search.FILTER))
+                if (params != null) {
+                    put("params", JsonPrimitive(params))
                 }
             }
         }
