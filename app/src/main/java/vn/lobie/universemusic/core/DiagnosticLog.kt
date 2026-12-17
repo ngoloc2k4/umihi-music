@@ -3,6 +3,7 @@ package vn.lobie.universemusic.core
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import androidx.core.content.FileProvider
 import vn.lobie.universemusic.BuildConfig
 import vn.lobie.universemusic.R
@@ -19,11 +20,29 @@ object DiagnosticLog {
     private lateinit var logFile: File
 
     fun initialize(context: Context) {
-        if (BuildConfig.BUILD_TYPE != DIAGNOSTIC_BUILD_TYPE) {
-            return
-        }
+        // Enabled in every build: beta testers need a way to send
+        // logs without a special diagnostic APK. The file stays in
+        // app-private storage and is only shared by the user.
         logFile = File(context.filesDir, FILE_NAME)
-        LogHelper.printd("Diagnostics file initialized")
+        installCrashHandler()
+        write(
+            "INFO",
+            "Universe Music ${BuildConfig.VERSION_NAME} (${BuildConfig.BUILD_TYPE}) " +
+                "Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}) " +
+                "${Build.MANUFACTURER} ${Build.MODEL}"
+        )
+    }
+
+    private fun installCrashHandler() {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+            write(
+                "CRASH",
+                "Uncaught on ${thread.name}:\n" +
+                    throwable.stackTraceToString()
+            )
+            previous?.uncaughtException(thread, throwable)
+        }
     }
 
     @Synchronized
@@ -42,7 +61,7 @@ object DiagnosticLog {
         }
     }
 
-    fun getLastLines(lineCount: Int = 20): String {
+    fun getLastLines(lineCount: Int = 200): String {
         if (!::logFile.isInitialized || !logFile.exists()) {
             return ""
         }
