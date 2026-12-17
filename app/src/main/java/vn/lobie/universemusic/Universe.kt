@@ -2,6 +2,7 @@ package vn.lobie.universemusic
 
 import android.app.Application
 import vn.lobie.universemusic.core.DiagnosticLog
+import vn.lobie.universemusic.core.DiagnosticLogServer
 import vn.lobie.universemusic.core.cache.CoilImageLoader
 import vn.lobie.universemusic.core.managers.NotificationManager
 import coil3.ImageLoader
@@ -14,6 +15,7 @@ class Universe : Application(), SingletonImageLoader.Factory {
         super.onCreate()
 
         DiagnosticLog.initialize(this)
+        DiagnosticLogServer.initialize(this)
         NotificationManager.init(this)
     }
 

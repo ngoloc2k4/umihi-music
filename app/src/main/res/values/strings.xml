@@ -201,6 +201,8 @@
     <string name="pause">Pause</string>
     <string name="diagnostics">Diagnostics</string>
     <string name="show_logs">Show logs</string>
+    <string name="live_log_server">Live log server (HTTP)</string>
+    <string name="live_log_server_subtitle">Serve diagnostics on your local network for live debugging</string>
     <string name="view_the_recorded_diagnostics_logs">View the last recorded diagnostics logs</string>
     <string name="export_logs">Export logs</string>
     <string name="clear_logs">Clear logs</string>
