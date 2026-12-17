@@ -12,17 +12,22 @@ import androidx.media3.exoplayer.source.MergingMediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import vn.lobie.universemusic.core.Constants
 import vn.lobie.universemusic.core.youtube.YoutubeDataExtractor
+import vn.lobie.universemusic.core.managers.PlayerManager
 import vn.lobie.universemusic.models.Song
+import vn.lobie.universemusic.models.enums.VideoQuality
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import java.io.File
 
 /**
- * Builds one merged source per song: best audio plus every video
- * rendition (144p-1080p). Music-only vs video is then just track
- * selection on the same timeline, so toggling never seeks, never
- * re-resolves and never restarts the audio. A disabled video track
- * is not downloaded. Downloaded/local songs stay audio-only.
+ * Builds one merged source per song: best audio plus the single
+ * video rendition matching the selected quality (Auto caps at
+ * 360p). Merging every rendition made ExoPlayer open a network
+ * stream per rendition while preparing, which stalled and timed
+ * out on real devices. Music-only vs video stays a track-selection
+ * change on the same timeline; changing quality rebuilds the
+ * current source at the same position. Downloaded/local songs
+ * stay audio-only.
  */
 @OptIn(UnstableApi::class)
 class UniverseMediaSourceFactory(
@@ -68,9 +73,14 @@ class UniverseMediaSourceFactory(
 
         val audio = source(formats.audioUrl, "${song.youtubeId}-audio")
         if (formats.videos.isEmpty()) return audio
-        val videos = formats.videos.map { rendition ->
-            source(rendition.url, "${song.youtubeId}-v${rendition.height}")
-        }
-        return MergingMediaSource(audio, *videos.toTypedArray())
+        val quality = PlayerManager.videoQuality.value
+        val maxHeight = if (quality == VideoQuality.AUTO) 360 else quality.maxHeight
+        val rendition = formats.videos
+            .filter { it.height <= maxHeight }
+            .maxByOrNull { it.height }
+            ?: formats.videos.minByOrNull { it.height }
+            ?: return audio
+        val video = source(rendition.url, "${song.youtubeId}-v${rendition.height}")
+        return MergingMediaSource(audio, video)
     }
 }
