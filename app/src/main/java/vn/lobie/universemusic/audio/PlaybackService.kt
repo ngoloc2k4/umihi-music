@@ -34,6 +34,7 @@ import vn.lobie.universemusic.R
 import vn.lobie.universemusic.core.ApiResult
 import vn.lobie.universemusic.core.Constants
 import vn.lobie.universemusic.core.cache.ExoCache
+import vn.lobie.universemusic.core.helpers.LogHelper
 import vn.lobie.universemusic.core.helpers.LogHelper.printe
 import vn.lobie.universemusic.core.helpers.UniverseHelper
 import vn.lobie.universemusic.core.managers.PlayerManager
@@ -172,6 +173,7 @@ class PlaybackService : MediaLibraryService() {
                 mediaItem: MediaItem?,
                 reason: Int
             ) {
+                LogHelper.printd("Track transition reason=$reason id=${mediaItem?.mediaId}")
                 if (mediaItem != null && !mediaItem.isAvailable) {
                     skipToNextAvailableItem()
                     return

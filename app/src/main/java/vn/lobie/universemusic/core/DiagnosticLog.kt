@@ -25,12 +25,47 @@ object DiagnosticLog {
         // app-private storage and is only shared by the user.
         logFile = File(context.filesDir, FILE_NAME)
         installCrashHandler()
+        logPreviousExitReasons(context)
         write(
             "INFO",
             "Universe Music ${BuildConfig.VERSION_NAME} (${BuildConfig.BUILD_TYPE}) " +
                 "Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}) " +
                 "${Build.MANUFACTURER} ${Build.MODEL}"
         )
+    }
+
+    /**
+     * Native crashes, OOM kills and ANRs leave no Java stack trace.
+     * Android 11+ records why the previous process died; surface it
+     * at startup so the live log shows the real cause.
+     */
+    private fun logPreviousExitReasons(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+        try {
+            val manager = context.getSystemService(
+                android.app.ActivityManager::class.java
+            ) ?: return
+            val reasons = manager.getHistoricalProcessExitReasons(
+                context.packageName, 0, 3
+            )
+            for (info in reasons) {
+                val trace = try {
+                    info.traceInputStream?.bufferedReader()?.readText()
+                        ?.take(4000)
+                } catch (_: Exception) {
+                    null
+                }
+                write(
+                    "EXIT",
+                    "Previous process exit: reason=${info.reason} " +
+                        "status=${info.status} " +
+                        "importance=${info.importance} " +
+                        "description=${info.description}" +
+                        (trace?.let { "\n$it" } ?: "")
+                )
+            }
+        } catch (_: Exception) {
+        }
     }
 
     private fun installCrashHandler() {
