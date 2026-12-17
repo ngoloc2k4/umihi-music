@@ -142,11 +142,11 @@ fun QueueBottomSheet(
                 } else {
                     itemsIndexed(
                         items = mutableSongList,
-                        key = { _, song -> song.entryKey },
+                        key = { index, song -> "$index-${song.entryKey}" },
                     ) { index, song ->
                         ReorderableItem(
                             reorderableLazyListState,
-                            key = song.entryKey
+                            key = "$index-${song.entryKey}"
                         ) { _ ->
                             QueueSongListItem(
                                 song = song,

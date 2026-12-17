@@ -20,7 +20,9 @@ val MediaItem?.isAvailable: Boolean
 fun MediaItem?.toSong(): Song {
     val extras = this?.mediaMetadata?.extras
     return Song(
-        uid = extras?.getString(Constants.ExoPlayer.SongMetadata.UID).toStringOrEmpty(),
+        uid = extras?.getString(Constants.ExoPlayer.SongMetadata.UID)
+            ?.takeIf { it.isNotBlank() }
+            ?: this?.mediaId.toStringOrEmpty(),
         youtubeId = this?.mediaId.toStringOrEmpty(),
         title = this?.mediaMetadata?.title.toStringOrEmpty(),
         artists = this?.mediaMetadata?.artist.toStringOrEmpty(),
