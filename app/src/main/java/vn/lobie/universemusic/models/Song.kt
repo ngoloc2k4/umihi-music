@@ -15,6 +15,7 @@ import androidx.room.Entity
 import androidx.room.Ignore
 import androidx.room.PrimaryKey
 import vn.lobie.universemusic.core.Constants
+import vn.lobie.universemusic.models.enums.SongSource
 import vn.lobie.universemusic.core.helpers.FileHelper.sanitizeFilename
 import vn.lobie.universemusic.core.helpers.UniverseHelper
 import kotlinx.serialization.Serializable
@@ -42,6 +43,10 @@ data class Song(
 ) {
     @Ignore
     var setVideoId: String? = null
+
+    /** Transient search-result origin; not stored in the database. */
+    @Ignore
+    var source: SongSource = SongSource.YOUTUBE_MUSIC
 
     val mediaItem: MediaItem
         get() {

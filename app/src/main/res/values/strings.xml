@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name" translatable="false">Universe Music</string>
+    <string name="source_youtube" translatable="false">YouTube</string>
+    <string name="source_invidious" translatable="false">Invidious</string>
     <string name="playlists">Playlists</string>
     <string name="settings">Settings</string>
     <string name="back_description">Previous screen</string>

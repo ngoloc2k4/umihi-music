@@ -422,8 +422,46 @@ object YoutubeApiClient {
         return requestWithContext(
             url = Constants.YoutubeApi.Search.URL,
             idName = "query",
-            id = query
+            id = query,
+            params = Constants.YoutubeApi.Search.FILTER
         )
+    }
+
+    /** Regular YouTube search (WEB client): videos not on YouTube Music. */
+    suspend fun searchRegular(query: String): String {
+        return requestWithContext(
+            url = Constants.YoutubeApi.Search.REGULAR_URL,
+            idName = "query",
+            id = query,
+            client = Constants.YoutubeApi.Client.WEB,
+            params = Constants.YoutubeApi.Search.REGULAR_FILTER
+        )
+    }
+
+    /** Backup search via public Invidious instances, tried in order. */
+    suspend fun searchInvidious(query: String): String = withContext(Dispatchers.IO) {
+        var lastError: Exception? = null
+        for (instance in Constants.YoutubeApi.Invidious.INSTANCES) {
+            try {
+                val url = "$instance/api/v1/search".toHttpUrl().newBuilder()
+                    .addQueryParameter("q", query)
+                    .addQueryParameter("type", "video")
+                    .build()
+                val request = Request.Builder()
+                    .url(url)
+                    .header("User-Agent", Constants.YoutubeApi.USER_AGENT)
+                    .build()
+                UniverseHttpClient.client.newCall(request).execute().use { response ->
+                    if (!response.isSuccessful) {
+                        throw IOException("Invidious $instance HTTP ${response.code}")
+                    }
+                    return@withContext response.body.string()
+                }
+            } catch (e: Exception) {
+                lastError = e
+            }
+        }
+        throw lastError ?: IOException("All Invidious instances failed")
     }
 
     private suspend fun requestWithBody(
@@ -477,13 +515,15 @@ object YoutubeApiClient {
         client: JsonObject? = null,
         visitorData: String? = null,
         fields: String? = null,
+        params: String? = null,
     ): String {
         val body = YoutubeAuthHelper.buildContextBody(
             idName,
             id,
             settings,
             client,
-            visitorData
+            visitorData,
+            params
         )
 
         return requestWithBody(

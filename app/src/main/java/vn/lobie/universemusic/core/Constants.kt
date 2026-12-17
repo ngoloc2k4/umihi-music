@@ -314,6 +314,14 @@ object Constants {
                 put("platform", JsonPrimitive("DESKTOP"))
             }
 
+            val WEB = buildJsonObject {
+                put("clientName", JsonPrimitive("WEB"))
+                put("clientVersion", JsonPrimitive("2.20261018.01.00"))
+                put("xClientName", JsonPrimitive("1"))
+                put("userAgent", JsonPrimitive(USER_AGENT))
+                put("platform", JsonPrimitive("DESKTOP"))
+            }
+
             val FALLBACK_ORDER = listOf(
                 VISION_OS
             )
@@ -373,6 +381,21 @@ object Constants {
         object Search {
             const val URL = "https://music.youtube.com/youtubei/v1/search?prettyPrint=false"
             const val FILTER = "EgWKAQIIAWoSEAMQBBAQEAUQFRAKEAkQERAO"
+
+            // Regular YouTube (not Music): catches videos that are not
+            // tagged or available on YouTube Music.
+            const val REGULAR_URL = "https://www.youtube.com/youtubei/v1/search?prettyPrint=false"
+            const val REGULAR_FILTER = "EgIQAQ==" // type: video
+        }
+
+        object Invidious {
+            // Backup search source when InnerTube returns nothing.
+            // Public instances, tried in order (from LiteMusic).
+            val INSTANCES = listOf(
+                "https://invidious.projectsegfau.lt",
+                "https://invidious.nerdvpn.de",
+                "https://invidious.private.coffee",
+            )
         }
 
         object Next {
