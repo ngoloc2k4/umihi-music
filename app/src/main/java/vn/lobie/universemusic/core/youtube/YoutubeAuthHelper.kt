@@ -13,6 +13,7 @@ import okhttp3.HttpUrl
 import okhttp3.Request
 import okio.ByteString.Companion.encodeUtf8
 import kotlin.time.Clock
+import java.util.Locale
 
 object YoutubeAuthHelper {
 
@@ -35,8 +36,15 @@ object YoutubeAuthHelper {
                 }
             }
 
+            val locale = Locale.getDefault()
+            val clientWithLocale = buildJsonObject {
+                clientToUse.forEach { (key, value) -> put(key, value) }
+                put("hl", JsonPrimitive(locale.language.ifBlank { "en" }))
+                put("gl", JsonPrimitive(locale.country.ifBlank { "US" }))
+            }
+
             val context = buildJsonObject {
-                put("client", clientToUse)
+                put("client", clientWithLocale)
                 put("user", user)
 
                 visitorData?.let {

@@ -60,13 +60,53 @@ class SongDataSource {
      * instances are the backup source. One source failing never fails
      * the whole search while another source has results.
      */
+    /**
+     * A long, sentence-like query is treated as lyrics: search
+     * YouTube for the exact phrase (quoted), which surfaces the
+     * song whose lyrics/description contain it, and put those hits
+     * first. Free lyrics APIs do not offer lyrics-text search.
+     */
+    internal fun isLyricsQuery(query: String): Boolean {
+        val words = query.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+        return words.size >= 6
+    }
+
+    private suspend fun searchByLyrics(query: String): List<Song> =
+        coroutineScope {
+            val phrase = "\"" + query.trim().trim('.', '…') + "\""
+            val music = async {
+                runCatching {
+                    withTimeoutOrNull(SEARCH_TIMEOUT_MS) {
+                        YoutubeDataExtractor.extractSearchResultsAll(
+                            YoutubeApiClient.searchAll(query)
+                        )
+                    }
+                }.getOrNull().orEmpty()
+            }
+            val regular = async {
+                runCatching {
+                    withTimeoutOrNull(SEARCH_TIMEOUT_MS) {
+                        YoutubeDataExtractor.extractRegularSearchResults(
+                            YoutubeApiClient.searchRegular(phrase)
+                        )
+                    }
+                }.getOrNull().orEmpty()
+            }
+            SearchMerger.merge(query, music.await(), regular.await())
+                .take(5)
+        }
+
     suspend fun search(query: String): List<Song> = coroutineScope {
         val musicDeferred = async {
             runCatching {
                 withTimeoutOrNull(SEARCH_TIMEOUT_MS) {
-                    YoutubeDataExtractor.extractSearchResults(
-                        YoutubeApiClient.search(query)
-                    )
+                    YoutubeDataExtractor.extractSearchResultsAll(
+                        YoutubeApiClient.searchAll(query)
+                    ).ifEmpty {
+                        YoutubeDataExtractor.extractSearchResults(
+                            YoutubeApiClient.search(query)
+                        )
+                    }
                 }
             }.getOrNull().orEmpty()
         }
@@ -80,7 +120,17 @@ class SongDataSource {
             }.getOrNull().orEmpty()
         }
 
-        val merged = SearchMerger.merge(musicDeferred.await(), regularDeferred.await())
+        val merged = SearchMerger.merge(
+            query, musicDeferred.await(), regularDeferred.await()
+        )
+        if (isLyricsQuery(query)) {
+            val lyricHits = searchByLyrics(query)
+            if (lyricHits.isNotEmpty()) {
+                val hitIds = lyricHits.map { it.youtubeId }.toSet()
+                return@coroutineScope lyricHits +
+                    merged.filter { it.youtubeId !in hitIds }
+            }
+        }
         if (merged.isNotEmpty()) {
             return@coroutineScope merged
         }

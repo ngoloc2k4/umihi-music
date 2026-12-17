@@ -3,8 +3,11 @@ package vn.lobie.universemusic.ui.screens.search
 import vn.lobie.universemusic.models.Song
 
 
+enum class SearchFilter { ALL, MUSIC, YOUTUBE }
+
 data class SearchState(
     val search: String = String(),
+    val filter: SearchFilter = SearchFilter.ALL,
     val suggestions: List<String> = listOf(),
     val screenState: ScreenState = ScreenState.Success(),
     val isLoggedIn: Boolean = false

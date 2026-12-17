@@ -7,22 +7,32 @@ import vn.lobie.universemusic.models.Song
 import vn.lobie.universemusic.models.enums.SongSource
 
 class SearchMergerTest {
-    private fun song(id: String, source: SongSource) =
-        Song(youtubeId = id, title = id).apply { this.source = source }
+    private fun song(id: String, title: String, source: SongSource) =
+        Song(youtubeId = id, title = title).apply { this.source = source }
 
     @Test
-    fun `music results first, regular duplicates dropped`() {
+    fun `relevance beats source order, duplicates keep music copy`() {
         val merged = SearchMerger.merge(
-            listOf(song("a", SongSource.YOUTUBE_MUSIC), song("b", SongSource.YOUTUBE_MUSIC)),
-            listOf(song("b", SongSource.YOUTUBE_VIDEO), song("c", SongSource.YOUTUBE_VIDEO)),
+            "son tung",
+            listOf(
+                song("a", "Random Track", SongSource.YOUTUBE_MUSIC),
+                song("b", "Son Tung M-TP", SongSource.YOUTUBE_MUSIC),
+            ),
+            listOf(
+                song("b", "Son Tung M-TP", SongSource.YOUTUBE_VIDEO),
+                song("c", "Sơn Tùng Official Video", SongSource.YOUTUBE_VIDEO),
+            ),
         )
-        assertEquals(listOf("a", "b", "c"), merged.map { it.youtubeId })
-        assertEquals(SongSource.YOUTUBE_MUSIC, merged[1].source)
+        assertEquals(listOf("b", "c", "a"), merged.map { it.youtubeId })
+        assertEquals(SongSource.YOUTUBE_MUSIC, merged.first().source)
     }
 
     @Test
     fun `blank ids are dropped`() {
-        val merged = SearchMerger.merge(listOf(song("", SongSource.YOUTUBE_VIDEO)))
+        val merged = SearchMerger.merge(
+            "x",
+            listOf(song("", "", SongSource.YOUTUBE_VIDEO)),
+        )
         assertEquals(emptyList<Song>(), merged)
     }
 }

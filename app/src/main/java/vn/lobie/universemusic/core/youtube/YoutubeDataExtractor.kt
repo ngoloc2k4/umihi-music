@@ -739,6 +739,69 @@ object YoutubeDataExtractor {
     }
 
     /**
+     * Unfiltered search in YouTube Music presentation order: the
+     * top-result card first (this is what makes a lyrics query
+     * surface its song first), then every shelf's songs/videos.
+     */
+    fun extractSearchResultsAll(jsonString: String): List<Song> {
+        val json = Json.parseToJsonElement(jsonString).jsonObject
+        val tabs = json["contents"]
+            ?.safeObject()?.get("tabbedSearchResultsRenderer")
+            ?.safeObject()?.get("tabs")
+            ?.safeArray() ?: return emptyList()
+        val selectedTab = tabs.firstOrNull {
+            it.safeObject()?.get("tabRenderer")
+                ?.safeObject()?.get("selected")
+                ?.jsonPrimitive?.booleanOrNull == true
+        }?.safeObject()?.get("tabRenderer")?.safeObject() ?: return emptyList()
+        val contents = selectedTab["content"]
+            ?.safeObject()?.get("sectionListRenderer")
+            ?.safeObject()?.get("contents")
+            ?.safeArray() ?: return emptyList()
+
+        val songs = mutableListOf<Song>()
+        for (section in contents) {
+            val obj = section.safeObject() ?: continue
+            obj["musicCardShelfRenderer"]?.safeObject()?.let { card ->
+                extractTopResultCard(card)?.let { songs.add(it) }
+                card["contents"]?.safeArray()?.forEach { item ->
+                    extractSong(item)?.let { songs.add(it) }
+                }
+            }
+            obj["musicShelfRenderer"]?.safeObject()
+                ?.get("contents")?.safeArray()
+                ?.forEach { item -> extractSong(item)?.let { songs.add(it) } }
+        }
+        return songs.distinctBy { it.youtubeId }
+    }
+
+    private fun extractTopResultCard(card: JsonObject): Song? {
+        val videoId = card["onTap"]?.safeObject()
+            ?.get("watchEndpoint")?.safeObject()
+            ?.get("videoId")?.jsonPrimitive?.contentOrNull
+            ?: card["title"]?.safeObject()?.get("runs")?.safeArray()
+                ?.firstOrNull()?.safeObject()
+                ?.get("navigationEndpoint")?.safeObject()
+                ?.get("watchEndpoint")?.safeObject()
+                ?.get("videoId")?.jsonPrimitive?.contentOrNull
+            ?: return null
+        fun runsText(key: String): String =
+            card[key]?.safeObject()?.get("runs")?.safeArray()
+                ?.mapNotNull {
+                    it.safeObject()?.get("text")?.jsonPrimitive?.contentOrNull
+                }
+                ?.joinToString("") ?: ""
+        val subtitle = runsText("subtitle")
+        return Song(
+            youtubeId = videoId,
+            title = runsText("title"),
+            artists = subtitle.substringAfter("•").substringBeforeLast("•").trim(),
+            duration = subtitle.substringAfterLast("•").trim(),
+            thumbnailHref = getBestThumbnailUrl(card["thumbnail"]),
+        )
+    }
+
+    /**
      * Regular YouTube search results (videoRenderer). These are videos
      * that may not be tagged or available on YouTube Music; playback
      * still goes through the normal YouTube stream resolution.

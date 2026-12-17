@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,6 +24,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
@@ -47,6 +49,7 @@ import vn.lobie.universemusic.R
 import vn.lobie.universemusic.core.Constants
 import vn.lobie.universemusic.core.managers.PlayerManager
 import vn.lobie.universemusic.models.Song
+import vn.lobie.universemusic.models.enums.SongSource
 import vn.lobie.universemusic.ui.components.ErrorMessage
 import vn.lobie.universemusic.ui.components.LoadingAnimation
 import vn.lobie.universemusic.ui.components.bottomsheet.addtoplaylist.AddToPlaylistBottomSheet
@@ -220,7 +223,37 @@ fun SearchScreenContent(
             }
 
             is ScreenState.Success -> {
-                val songs = screenState.results
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                ) {
+                    FilterChip(
+                        selected = uiState.filter == SearchFilter.ALL,
+                        onClick = { searchViewModel.setFilter(SearchFilter.ALL) },
+                        label = { Text(stringResource(R.string.search_filter_all)) }
+                    )
+                    FilterChip(
+                        selected = uiState.filter == SearchFilter.MUSIC,
+                        onClick = { searchViewModel.setFilter(SearchFilter.MUSIC) },
+                        label = { Text(stringResource(R.string.search_filter_music)) }
+                    )
+                    FilterChip(
+                        selected = uiState.filter == SearchFilter.YOUTUBE,
+                        onClick = { searchViewModel.setFilter(SearchFilter.YOUTUBE) },
+                        label = { Text(stringResource(R.string.search_filter_youtube)) }
+                    )
+                }
+                val songs = when (uiState.filter) {
+                    SearchFilter.ALL -> screenState.results
+                    SearchFilter.MUSIC -> screenState.results.filter {
+                        it.source == SongSource.YOUTUBE_MUSIC
+                    }
+                    SearchFilter.YOUTUBE -> screenState.results.filter {
+                        it.source != SongSource.YOUTUBE_MUSIC
+                    }
+                }
                 if (songs.isNotEmpty()) {
                     LazyColumn(
                         verticalArrangement = Arrangement.Top,
