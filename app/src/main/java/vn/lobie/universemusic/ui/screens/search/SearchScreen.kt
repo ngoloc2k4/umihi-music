@@ -231,8 +231,8 @@ fun SearchScreenContent(
                     ) {
                         itemsIndexed(
                             items = songs,
-                            key = { _, song ->
-                                song.entryKey
+                            key = { index, song ->
+                                "$index-${song.entryKey}"
                             }) { index, song ->
                             SongListItem(
                                 song = song,

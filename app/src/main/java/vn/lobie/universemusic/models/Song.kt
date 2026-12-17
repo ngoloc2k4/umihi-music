@@ -52,7 +52,7 @@ data class Song(
         get() {
             val extras = Bundle()
             extras.putString(Constants.ExoPlayer.SongMetadata.DURATION, duration)
-            extras.putString(Constants.ExoPlayer.SongMetadata.UID, Uuid.random().toString())
+            extras.putString(Constants.ExoPlayer.SongMetadata.UID, uid)
             extras.putBoolean(Constants.ExoPlayer.SongMetadata.PLAYABLE, isAvailable)
             if (isExplicit) {
                 extras.putLong(
@@ -102,7 +102,8 @@ data class Song(
 
 
     val entryKey: String
-        get() = setVideoId?.let { setVideoId -> "$youtubeId:$setVideoId" } ?: uid
+        get() = setVideoId?.let { setVideoId -> "$youtubeId:$setVideoId" }
+            ?: uid.ifBlank { youtubeId }
 
     val fileName: String
         get() {
