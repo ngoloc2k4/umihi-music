@@ -8,7 +8,15 @@ class Lyrics(
     val hasSynced
         get() = lines.isNotEmpty()
 
-    val displayLines = lines.map {
+    val displayLines = if (lines.isEmpty()) {
+        // Plain (unsynced) lyrics from a backup source: show every
+        // line, with no timing to seek to.
+        unsyncedLyrics.orEmpty()
+            .lineSequence()
+            .map { SyncedLine(timeMs = 0L, text = it.trim()) }
+            .filter { it.text.isNotBlank() }
+            .toList()
+    } else lines.map {
         var cleaned = it.copy(text = it.text.trim())
         if (cleaned.text.isBlank()) {
             cleaned = it.copy(text = "…")
