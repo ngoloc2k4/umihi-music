@@ -34,6 +34,9 @@ object DiagnosticLogServer {
     private val _url = MutableStateFlow<String?>(null)
     val url: StateFlow<String?> = _url.asStateFlow()
 
+    /** Public tunnel URL when available, otherwise the LAN URL. */
+    val publicUrl: StateFlow<String?> get() = DiagnosticLogTunnel.publicUrl
+
     @Volatile
     private var serverSocket: ServerSocket? = null
 
@@ -68,6 +71,7 @@ object DiagnosticLogServer {
             serverSocket = socket
             _url.value = localIpAddress()?.let { "http://$it:$PORT/$token/" }
             LogHelper.printd("Diagnostic log server: ${_url.value}")
+            DiagnosticLogTunnel.start(token)
             thread(name = "diagnostic-log-server", isDaemon = true) {
                 while (!socket.isClosed) {
                     try {
@@ -87,6 +91,7 @@ object DiagnosticLogServer {
 
     @Synchronized
     private fun stop() {
+        DiagnosticLogTunnel.stop()
         runCatching { serverSocket?.close() }
         serverSocket = null
         _url.value = null

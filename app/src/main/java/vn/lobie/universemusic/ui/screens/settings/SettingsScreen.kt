@@ -27,6 +27,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import vn.lobie.universemusic.BuildConfig
@@ -34,6 +35,7 @@ import vn.lobie.universemusic.R
 import vn.lobie.universemusic.core.Constants
 import vn.lobie.universemusic.core.DiagnosticLog
 import vn.lobie.universemusic.core.DiagnosticLogServer
+import vn.lobie.universemusic.ui.components.dialog.LogServerQrDialog
 import vn.lobie.universemusic.core.helpers.UniverseHelper.usedFraction
 import vn.lobie.universemusic.core.managers.VersionManager
 import vn.lobie.universemusic.data.repositories.DatastoreRepository.PreferenceKeys
@@ -195,9 +197,17 @@ fun SettingsScreen(
                             SettingSpacer()
                             val logServerUrl by DiagnosticLogServer.url
                                 .collectAsStateWithLifecycle()
+                            val logPublicUrl by DiagnosticLogServer.publicUrl
+                                .collectAsStateWithLifecycle()
+                            val logDisplayUrl = logPublicUrl ?: logServerUrl
+                            var showLogQr by androidx.compose.runtime.remember {
+                                androidx.compose.runtime.mutableStateOf(false)
+                            }
+                            val clipboard = androidx.compose.ui.platform
+                                .LocalClipboardManager.current
                             BooleanSettingItem(
                                 title = stringResource(R.string.live_log_server),
-                                subtitle = logServerUrl
+                                subtitle = logDisplayUrl
                                     ?: stringResource(R.string.live_log_server_subtitle),
                                 leadingIcon = text_snippet,
                                 value = logServerUrl != null,
@@ -205,6 +215,39 @@ fun SettingsScreen(
                                     DiagnosticLogServer.setEnabled(application, enabled)
                                 }
                             )
+                            if (logDisplayUrl != null) {
+                                SettingSpacer()
+                                SettingsItem(
+                                    title = stringResource(R.string.copy_log_address),
+                                    subtitle = logDisplayUrl,
+                                    leadingIcon = text_snippet,
+                                    onClick = {
+                                        clipboard.setText(
+                                            androidx.compose.ui.text.AnnotatedString(
+                                                logDisplayUrl
+                                            )
+                                        )
+                                        android.widget.Toast.makeText(
+                                            application,
+                                            R.string.log_address_copied,
+                                            android.widget.Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                )
+                                SettingSpacer()
+                                SettingsItem(
+                                    title = stringResource(R.string.show_log_qr),
+                                    subtitle = stringResource(R.string.show_log_qr_subtitle),
+                                    leadingIcon = text_snippet,
+                                    onClick = { showLogQr = true }
+                                )
+                                if (showLogQr) {
+                                    LogServerQrDialog(
+                                        url = logDisplayUrl,
+                                        onDismiss = { showLogQr = false }
+                                    )
+                                }
+                            }
                         }
                     }
 

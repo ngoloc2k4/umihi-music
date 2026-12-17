@@ -224,6 +224,7 @@ dependencies {
 
     // HTTP
     implementation(libs.okhttp)
+    implementation(libs.zxing.core)
 
     // Viewmodel
     implementation(libs.androidx.lifecycle.runtime.compose)
