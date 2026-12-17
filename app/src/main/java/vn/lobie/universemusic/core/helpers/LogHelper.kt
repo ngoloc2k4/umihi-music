@@ -19,6 +19,13 @@ object LogHelper {
 
     fun printe(message: String, tag: String = TAG, exception: Exception? = null) {
         Log.e(tag, message, exception)
-        DiagnosticLog.write("ERROR", message)
+        DiagnosticLog.write(
+            "ERROR",
+            if (exception != null) {
+                "$message\n${exception.stackTraceToString()}"
+            } else {
+                message
+            }
+        )
     }
 }

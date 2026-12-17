@@ -178,7 +178,7 @@ fun SettingsScreen(
                     }
 
 
-                    if (BuildConfig.BUILD_TYPE == DiagnosticLog.DIAGNOSTIC_BUILD_TYPE) {
+                    run {
                         SettingsSection(
                             title = stringResource(R.string.diagnostics)
                         ) {
