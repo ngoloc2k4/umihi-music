@@ -67,11 +67,9 @@ fun LyricsDisplay(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .clickable(
-                        onClick = {
-                            PlayerManager.currentController?.seekTo(line.timeMs)
-                        }
-                    )
+                    .clickable(enabled = line.timeMs > 0L) {
+                        PlayerManager.currentController?.seekTo(line.timeMs)
+                    }
                     .padding(vertical = 8.dp)
             )
         }

@@ -34,7 +34,7 @@ class LrcLibProvider(
 
     override suspend fun getLyrics(query: LyricsQuery): Lyrics? =
         withContext(Dispatchers.IO) {
-            fetchExact(query)
+            fetchExact(query) ?: fetchSearch(query)
         }
 
     private fun fetchExact(query: LyricsQuery): Lyrics? =
@@ -67,8 +67,11 @@ class LrcLibProvider(
                     return@use null
                 }
                 val body = response.body.string()
-                json.decodeFromString<List<LrcLibResponse>>(body)
-                    .firstNotNullOfOrNull { it.toLyrics() }
+                val results = json.decodeFromString<List<LrcLibResponse>>(body)
+                // Prefer a synced result; accept plain otherwise.
+                results.firstNotNullOfOrNull { result ->
+                    result.toLyrics()?.takeIf { it.hasSynced }
+                } ?: results.firstNotNullOfOrNull { it.toLyrics() }
             }
         } catch (e: Exception) {
             LogHelper.printe(e.message.toString())
@@ -89,15 +92,19 @@ class LrcLibProvider(
             .build()
 
     private fun LrcLibResponse.toLyrics(): Lyrics? {
+        if (instrumental) return null
         val lines = parseSyncedLyrics(this.syncedLyrics)
+        val plain = this.plainLyrics?.takeIf { it.isNotBlank() }
 
-        if (lines.isEmpty()) {
+        // Plain lyrics are better than no lyrics: the display falls
+        // back to unsynced text when there are no timed lines.
+        if (lines.isEmpty() && plain == null) {
             return null
         }
 
         return Lyrics(
             lines = lines,
-            unsyncedLyrics = this.plainLyrics
+            unsyncedLyrics = plain
         )
     }
 
