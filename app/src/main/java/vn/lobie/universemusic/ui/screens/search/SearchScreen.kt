@@ -209,6 +209,28 @@ fun SearchScreenContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top
     ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        ) {
+            FilterChip(
+                selected = uiState.filter == SearchFilter.ALL,
+                onClick = { searchViewModel.setFilter(SearchFilter.ALL) },
+                label = { Text(stringResource(R.string.search_filter_all)) }
+            )
+            FilterChip(
+                selected = uiState.filter == SearchFilter.MUSIC,
+                onClick = { searchViewModel.setFilter(SearchFilter.MUSIC) },
+                label = { Text(stringResource(R.string.search_filter_music)) }
+            )
+            FilterChip(
+                selected = uiState.filter == SearchFilter.YOUTUBE,
+                onClick = { searchViewModel.setFilter(SearchFilter.YOUTUBE) },
+                label = { Text(stringResource(R.string.search_filter_youtube)) }
+            )
+        }
         when (val screenState = uiState.screenState) {
             is ScreenState.Error -> {
                 ErrorMessage(
@@ -223,28 +245,6 @@ fun SearchScreenContent(
             }
 
             is ScreenState.Success -> {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                ) {
-                    FilterChip(
-                        selected = uiState.filter == SearchFilter.ALL,
-                        onClick = { searchViewModel.setFilter(SearchFilter.ALL) },
-                        label = { Text(stringResource(R.string.search_filter_all)) }
-                    )
-                    FilterChip(
-                        selected = uiState.filter == SearchFilter.MUSIC,
-                        onClick = { searchViewModel.setFilter(SearchFilter.MUSIC) },
-                        label = { Text(stringResource(R.string.search_filter_music)) }
-                    )
-                    FilterChip(
-                        selected = uiState.filter == SearchFilter.YOUTUBE,
-                        onClick = { searchViewModel.setFilter(SearchFilter.YOUTUBE) },
-                        label = { Text(stringResource(R.string.search_filter_youtube)) }
-                    )
-                }
                 val songs = when (uiState.filter) {
                     SearchFilter.ALL -> screenState.results
                     SearchFilter.MUSIC -> screenState.results.filter {
@@ -302,14 +302,73 @@ fun SearchScreenContent(
                         }
                     }
                 } else {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-
-                    ) {
-                        Text(stringResource(R.string.no_results))
+                    if (uiState.history.isNotEmpty()) {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(
+                                bottom = Constants.Ui.SCROLLABLE_BOTTOM_PADDING
+                            )
+                        ) {
+                            item {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        stringResource(R.string.search_history),
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                    Text(
+                                        stringResource(R.string.clear_search_history),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.clickable {
+                                            searchViewModel.clearHistory()
+                                        }
+                                    )
+                                }
+                            }
+                            itemsIndexed(
+                                items = uiState.history,
+                                key = { _, query -> query }
+                            ) { _, query ->
+                                ListItem(
+                                    content = { Text(query) },
+                                    leadingContent = {
+                                        Icon(search, contentDescription = null)
+                                    },
+                                    trailingContent = {
+                                        IconButton(
+                                            onClick = {
+                                                searchViewModel.removeHistory(query)
+                                            }
+                                        ) {
+                                            Icon(
+                                                close,
+                                                contentDescription = stringResource(
+                                                    R.string.close
+                                                )
+                                            )
+                                        }
+                                    },
+                                    modifier = Modifier.clickable {
+                                        searchViewModel.onSearchFieldChange(query)
+                                        searchViewModel.search()
+                                    }
+                                )
+                            }
+                        }
+                    } else {
+                        Column(
+                            modifier = Modifier.fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(stringResource(R.string.no_results))
+                        }
                     }
                 }
             }
