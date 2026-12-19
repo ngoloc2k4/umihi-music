@@ -1,11 +1,19 @@
 package vn.lobie.universemusic.ui.screens.home
 
 import vn.lobie.universemusic.models.PlaylistInfo
+import vn.lobie.universemusic.models.Song
 import vn.lobie.universemusic.models.enums.PlaylistDisplay
 
 
+data class HomeShelf(
+    val title: String,
+    val songs: List<Song>,
+)
+
 data class HomeState(
     val screenState: ScreenState = ScreenState.Loading,
+    val shelves: List<HomeShelf> = emptyList(),
+    val shelvesLoading: Boolean = true,
     val isRefreshing: Boolean = false,
     val playlistDisplay: PlaylistDisplay = PlaylistDisplay.CARD,
 )

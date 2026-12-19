@@ -4,6 +4,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationItemIconPosition
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarArrangement
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -68,6 +70,28 @@ fun BottomNavigationBar(
                 )
             },
             iconPosition = iconPosition,
+            label = { Text(stringResource(R.string.search)) }
+        )
+    }
+}
+
+
+@Composable
+fun TabletNavigationRail(
+    currentTab: NavKey?,
+    onTabSelected: (NavKey) -> Unit
+) {
+    NavigationRail {
+        NavigationRailItem(
+            selected = currentTab is HomeScreenKey,
+            onClick = { onTabSelected(HomeScreenKey) },
+            icon = { Icon(home, contentDescription = null) },
+            label = { Text(stringResource(R.string.home)) }
+        )
+        NavigationRailItem(
+            selected = currentTab is SearchScreenKey,
+            onClick = { onTabSelected(SearchScreenKey) },
+            icon = { Icon(search, contentDescription = null) },
             label = { Text(stringResource(R.string.search)) }
         )
     }
