@@ -9,7 +9,22 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed as rowItemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextOverflow
+import coil3.compose.AsyncImage
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -212,9 +227,23 @@ fun HomeScreen(
                             onRefresh = homeViewModel::refreshPlaylists
                         ) {
                             val topbar: @Composable () -> Unit = {
-                                if (!loggedIn.isLoggedIn) {
-                                    LoginBanner(
-                                        onLoginPressed = onLoginPressed
+                                Column {
+                                    if (!loggedIn.isLoggedIn) {
+                                        LoginBanner(
+                                            onLoginPressed = onLoginPressed
+                                        )
+                                    }
+                                    DashboardShelves(
+                                        shelves = uiState.shelves,
+                                        loading = uiState.shelvesLoading
+                                    )
+                                    Text(
+                                        stringResource(R.string.your_playlists),
+                                        style = MaterialTheme.typography.titleLarge,
+                                        modifier = Modifier.padding(
+                                            start = 16.dp, end = 16.dp,
+                                            top = 8.dp, bottom = 4.dp
+                                        )
                                     )
                                 }
                             }
@@ -361,3 +390,96 @@ fun ListPlaylistView(
 
 }
 
+
+
+@Composable
+fun DashboardShelves(
+    shelves: List<HomeShelf>,
+    loading: Boolean,
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        val hour = java.util.Calendar.getInstance()
+            .get(java.util.Calendar.HOUR_OF_DAY)
+        Text(
+            text = stringResource(
+                when (hour) {
+                    in 5..11 -> R.string.good_morning
+                    in 12..17 -> R.string.good_afternoon
+                    else -> R.string.good_evening
+                }
+            ),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+        )
+        if (loading && shelves.isEmpty()) {
+            Text(
+                stringResource(R.string.loading_recommendations),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+        }
+        shelves.forEach { shelf ->
+            Text(
+                shelf.title,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(
+                    start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp
+                )
+            )
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                rowItemsIndexed(
+                    items = shelf.songs,
+                    key = { index, song -> "$index-${song.youtubeId}" }
+                ) { index, song ->
+                    Card(
+                        modifier = Modifier
+                            .width(160.dp)
+                            .clickable {
+                                PlayerManager.requestPlayerOpen()
+                                PlayerManager.playQueue(
+                                    mediaItems = shelf.songs.map { it.mediaItem },
+                                    startIndex = index
+                                )
+                            }
+                    ) {
+                        Column {
+                            AsyncImage(
+                                model = song.thumbnailHref,
+                                contentDescription = song.title,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(120.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                            )
+                            Text(
+                                song.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(
+                                    start = 10.dp, end = 10.dp, top = 8.dp
+                                )
+                            )
+                            Text(
+                                song.artists,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(
+                                    start = 10.dp, end = 10.dp, bottom = 10.dp
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+    }
+}

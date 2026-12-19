@@ -12,6 +12,8 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
@@ -31,6 +33,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
@@ -77,9 +81,22 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
             animationSpec = tween(Constants.Animation.NAVIGATION_DURATION)
         )
 
+        val isTablet = with(LocalDensity.current) {
+            LocalWindowInfo.current.containerSize.width.toDp() >= 840.dp
+        }
+        Row(modifier = Modifier.fillMaxSize()) {
+        if (isTablet && screenConfig.showBottomBar) {
+            TabletNavigationRail(
+                currentTab = screenConfig.selectedTab,
+                onTabSelected = { key ->
+                    if (backStack.last() != key) backStack.add(key)
+                }
+            )
+        }
         Box(
             modifier = Modifier
-                .fillMaxSize()
+                .weight(1f)
+                .fillMaxHeight()
                 // TEMP fix for horizontal insets for accessibility. Is a bit ugly but its easy for now
                 .windowInsetsPadding(
                     WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
@@ -196,8 +213,8 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
                 bottomPadding = miniPlayerBottomPadding,
                 application = app,
             ) {
-                AnimatedVisibility(
-                    visible = screenConfig.showBottomBar,
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = screenConfig.showBottomBar && !isTablet,
                     enter = slideInVertically(
                         animationSpec = tween(Constants.Animation.NAVIGATION_DURATION),
                         initialOffsetY = { it }
@@ -218,6 +235,7 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
                     )
                 }
             }
+        }
         }
 
     }

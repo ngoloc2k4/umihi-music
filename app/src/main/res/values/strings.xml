@@ -87,6 +87,11 @@
     <string name="jpg_extension" translatable="false">%1$s.jpg</string>
     <string name="beta_update_available">Beta Update Available</string>
     <string name="home">Home</string>
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="loading_recommendations">Loading recommendations…</string>
+    <string name="your_playlists">Your playlists</string>
     <string name="search">Search</string>
     <string name="search_filter_all">All</string>
     <string name="search_filter_music">Music</string>

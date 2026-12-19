@@ -13,6 +13,7 @@ import vn.lobie.universemusic.core.Constants
 import vn.lobie.universemusic.core.helpers.LogHelper.printe
 import vn.lobie.universemusic.core.managers.PlayerManager
 import vn.lobie.universemusic.data.repositories.DatastoreRepository
+import vn.lobie.universemusic.data.datasources.SongDataSource
 import vn.lobie.universemusic.data.repositories.PlaylistRepository
 import vn.lobie.universemusic.models.Playlist
 import vn.lobie.universemusic.models.PlaylistDownloadState
@@ -39,6 +40,48 @@ class HomeViewModel(private val application: Application) : AndroidViewModel(app
             _uiState.update { currentState -> currentState.copy(playlistDisplay = playlistDisplay) }
         }
         getPlaylists()
+        loadShelves()
+    }
+
+    /**
+     * Dashboard shelves from localized theme/trending searches
+     * (LiteMusic-style mood queries, country from system locale).
+     * Each shelf fails independently; the page never blanks.
+     */
+    fun loadShelves() {
+        viewModelScope.launch {
+            val locale = java.util.Locale.getDefault()
+            val vi = locale.language == "vi"
+            val country = locale.getDisplayCountry(locale)
+                .ifBlank { locale.country }
+            val queries = listOf(
+                (if (vi) "Thịnh hành tại $country" else "Trending in $country") to
+                    (if (vi) "nhạc thịnh hành $country" else "top hits $country"),
+                (if (vi) "Thư giãn" else "Relax") to
+                    (if (vi) "nhạc thư giãn" else "relaxing music"),
+                (if (vi) "Năng lượng" else "Energy") to
+                    (if (vi) "nhạc sôi động" else "energy music"),
+                (if (vi) "Tập trung" else "Focus") to
+                    (if (vi) "nhạc tập trung học tập" else "focus music"),
+                (if (vi) "Lãng mạn" else "Romance") to
+                    (if (vi) "nhạc tình yêu lãng mạn" else "romantic songs"),
+                (if (vi) "Tiệc tùng" else "Party") to
+                    (if (vi) "nhạc party remix" else "party music"),
+                (if (vi) "Ngủ ngon" else "Sleep") to
+                    (if (vi) "nhạc ru ngủ" else "sleep music"),
+                (if (vi) "Tập luyện" else "Workout") to
+                    (if (vi) "nhạc tập gym" else "workout music"),
+            )
+            val dataSource = SongDataSource()
+            val shelves = queries.mapNotNull { (title, query) ->
+                val songs = runCatching { dataSource.search(query) }
+                    .getOrNull().orEmpty().take(12)
+                if (songs.isEmpty()) null else HomeShelf(title, songs)
+            }
+            _uiState.update {
+                it.copy(shelves = shelves, shelvesLoading = false)
+            }
+        }
     }
 
     fun getPlaylists() {
