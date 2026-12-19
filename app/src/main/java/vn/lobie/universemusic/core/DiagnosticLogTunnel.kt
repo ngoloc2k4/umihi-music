@@ -52,11 +52,23 @@ object DiagnosticLogTunnel {
             var backoffMs = 2_000L
             while (running) {
                 try {
-                    val tunnel = requestTunnel()
-                    _publicUrl.value = "${tunnel.url}/$token/"
-                    LogHelper.printd("Diagnostic log tunnel: ${_publicUrl.value}")
-                    backoffMs = 2_000L
-                    runTunnel(tunnel)
+                    try {
+                        val tunnel = requestTunnel()
+                        _publicUrl.value = "${tunnel.url}/$token/"
+                        LogHelper.printd("Diagnostic log tunnel: ${_publicUrl.value}")
+                        backoffMs = 2_000L
+                        runTunnel(tunnel)
+                    } catch (e: Exception) {
+                        // localtunnel down (503 seen 19/12): fall
+                        // back to bore.pub, free TCP tunnel, no
+                        // account. URL is http://bore.pub:<port>/.
+                        LogHelper.printe(
+                            "localtunnel failed, trying bore.pub",
+                            exception = e
+                        )
+                        runBoreTunnel(token)
+                        backoffMs = 2_000L
+                    }
                 } catch (e: Exception) {
                     if (running) {
                         LogHelper.printe(
@@ -139,6 +151,58 @@ object DiagnosticLogTunnel {
             // The log server closes after each response
             // (Connection: close), which ends upstream.
             upstream.join(30_000)
+        }
+    }
+
+    // bore protocol (ekzhang/bore): null-delimited JSON frames on
+    // bore.pub:7835. {"Hello":0} -> {"Hello":<port>}; each
+    // {"Connection":"<uuid>"} is accepted on a fresh socket with
+    // {"Accept":"<uuid>"} and then piped to the local log server.
+    private fun runBoreTunnel(token: String) {
+        Socket("bore.pub", 7835).use { control ->
+            sockets = sockets + control
+            val input = control.getInputStream()
+            val output = control.getOutputStream()
+            fun send(frame: String) {
+                output.write(frame.toByteArray())
+                output.write(0)
+                output.flush()
+            }
+            fun readFrame(): String? {
+                val bytes = java.io.ByteArrayOutputStream()
+                while (true) {
+                    val b = input.read()
+                    if (b < 0) return null
+                    if (b == 0) return bytes.toString("UTF-8")
+                    bytes.write(b)
+                }
+            }
+            send("{\"Hello\":0}")
+            val hello = readFrame() ?: error("bore closed")
+            val port = Regex("\"Hello\":(\\d+)").find(hello)
+                ?.groupValues?.get(1)?.toIntOrNull()
+                ?: error("bore unexpected: $hello")
+            _publicUrl.value = "http://bore.pub:$port/$token/"
+            LogHelper.printd("Diagnostic log tunnel (bore): ${_publicUrl.value}")
+            while (running) {
+                val frame = readFrame() ?: break
+                val uuid = Regex("\"Connection\":\"([^\"]+)\"")
+                    .find(frame)?.groupValues?.get(1) ?: continue
+                thread(isDaemon = true) {
+                    runCatching {
+                        Socket("bore.pub", 7835).use { remote ->
+                            sockets = sockets + remote
+                            val out = remote.getOutputStream()
+                            out.write("{\"Accept\":\"$uuid\"}".toByteArray())
+                            out.write(0)
+                            out.flush()
+                            pipeConnection(remote)
+                            sockets = sockets - remote
+                        }
+                    }
+                }
+            }
+            sockets = sockets - control
         }
     }
 }
