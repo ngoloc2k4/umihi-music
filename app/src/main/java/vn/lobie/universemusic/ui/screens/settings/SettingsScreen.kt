@@ -203,6 +203,9 @@ fun SettingsScreen(
                             var showLogQr by androidx.compose.runtime.remember {
                                 androidx.compose.runtime.mutableStateOf(false)
                             }
+                            var qrLogUrl by androidx.compose.runtime.remember {
+                                androidx.compose.runtime.mutableStateOf<String?>(null)
+                            }
                             val clipboard = androidx.compose.ui.platform
                                 .LocalClipboardManager.current
                             BooleanSettingItem(
@@ -215,17 +218,22 @@ fun SettingsScreen(
                                     DiagnosticLogServer.setEnabled(application, enabled)
                                 }
                             )
-                            if (logDisplayUrl != null) {
+                            listOfNotNull(
+                                logServerUrl?.let {
+                                    stringResource(R.string.copy_log_address_local) to it
+                                },
+                                logPublicUrl?.let {
+                                    stringResource(R.string.copy_log_address_online) to it
+                                }
+                            ).forEach { (label, url) ->
                                 SettingSpacer()
                                 SettingsItem(
-                                    title = stringResource(R.string.copy_log_address),
-                                    subtitle = logDisplayUrl,
+                                    title = label,
+                                    subtitle = url,
                                     leadingIcon = text_snippet,
                                     onClick = {
                                         clipboard.setText(
-                                            androidx.compose.ui.text.AnnotatedString(
-                                                logDisplayUrl
-                                            )
+                                            androidx.compose.ui.text.AnnotatedString(url)
                                         )
                                         android.widget.Toast.makeText(
                                             application,
@@ -237,16 +245,19 @@ fun SettingsScreen(
                                 SettingSpacer()
                                 SettingsItem(
                                     title = stringResource(R.string.show_log_qr),
-                                    subtitle = stringResource(R.string.show_log_qr_subtitle),
+                                    subtitle = url,
                                     leadingIcon = text_snippet,
-                                    onClick = { showLogQr = true }
+                                    onClick = {
+                                        qrLogUrl = url
+                                        showLogQr = true
+                                    }
                                 )
-                                if (showLogQr) {
-                                    LogServerQrDialog(
-                                        url = logDisplayUrl,
-                                        onDismiss = { showLogQr = false }
-                                    )
-                                }
+                            }
+                            if (showLogQr && qrLogUrl != null) {
+                                LogServerQrDialog(
+                                    url = qrLogUrl!!,
+                                    onDismiss = { showLogQr = false }
+                                )
                             }
                         }
                     }
