@@ -271,11 +271,11 @@ fun SearchScreenContent(
                                 song = song,
                                 isCurrentSong = song.youtubeId == currentSongId,
                                 onPress = {
+                                    // Radio queue from this song, not the
+                                    // whole result list (all same-title
+                                    // variants).
                                     PlayerManager.requestPlayerOpen()
-                                    PlayerManager.playQueue(
-                                        mediaItems = songs.map { it.mediaItem },
-                                        startIndex = index
-                                    )
+                                    PlayerManager.playMix(song)
                                 },
                                 playNext = {
                                     PlayerManager.addNext(song)

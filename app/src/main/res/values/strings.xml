@@ -214,6 +214,8 @@
     <string name="live_log_server">Live log server (HTTP)</string>
     <string name="live_log_server_subtitle">Serve diagnostics on your local network for live debugging</string>
     <string name="copy_log_address">Copy log address</string>
+    <string name="copy_log_address_local">Copy local log address</string>
+    <string name="copy_log_address_online">Copy online log address</string>
     <string name="log_address_copied">Log address copied</string>
     <string name="show_log_qr">Show log QR code</string>
     <string name="show_log_qr_subtitle">Scan to open the live diagnostics log</string>

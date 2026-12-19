@@ -51,9 +51,18 @@ class HomeViewModel(private val application: Application) : AndroidViewModel(app
     fun loadShelves() {
         viewModelScope.launch {
             val locale = java.util.Locale.getDefault()
-            val vi = locale.language == "vi"
-            val country = locale.getDisplayCountry(locale)
-                .ifBlank { locale.country }
+            // Country from timezone when locale has none useful:
+            // a phone in Vietnam with English UI still wants VN.
+            val tzCountry = when (java.util.TimeZone.getDefault().id) {
+                "Asia/Ho_Chi_Minh", "Asia/Saigon" -> "VN"
+                else -> ""
+            }
+            val countryCode = tzCountry.ifBlank { locale.country }
+            val vi = locale.language == "vi" || countryCode == "VN"
+            val country = java.util.Locale("", countryCode)
+                .getDisplayCountry(
+                    if (vi) java.util.Locale("vi") else locale
+                ).ifBlank { countryCode }
             val queries = listOf(
                 (if (vi) "Thịnh hành tại $country" else "Trending in $country") to
                     (if (vi) "nhạc thịnh hành $country" else "top hits $country"),
@@ -75,7 +84,19 @@ class HomeViewModel(private val application: Application) : AndroidViewModel(app
             val dataSource = SongDataSource()
             val shelves = queries.mapNotNull { (title, query) ->
                 val songs = runCatching { dataSource.search(query) }
-                    .getOrNull().orEmpty().take(12)
+                    .getOrNull().orEmpty()
+                    .filter { song ->
+                        // Skip hour-long compilations on shelves.
+                        val parts = song.duration.split(":")
+                            .mapNotNull { it.toIntOrNull() }
+                        val seconds = when (parts.size) {
+                            2 -> parts[0] * 60 + parts[1]
+                            3 -> parts[0] * 3600 + parts[1] * 60 + parts[2]
+                            else -> 0
+                        }
+                        seconds in 60..600
+                    }
+                    .take(12)
                 if (songs.isEmpty()) null else HomeShelf(title, songs)
             }
             _uiState.update {
