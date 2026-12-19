@@ -8,6 +8,7 @@ enum class SearchFilter { ALL, MUSIC, YOUTUBE }
 data class SearchState(
     val search: String = String(),
     val filter: SearchFilter = SearchFilter.ALL,
+    val history: List<String> = listOf(),
     val suggestions: List<String> = listOf(),
     val screenState: ScreenState = ScreenState.Success(),
     val isLoggedIn: Boolean = false

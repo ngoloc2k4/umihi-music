@@ -27,6 +27,19 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
 
     init {
         observeLoginState()
+        viewModelScope.launch {
+            datastoreRepository.searchHistory.collect { history ->
+                _uiState.update { it.copy(history = history) }
+            }
+        }
+    }
+
+    fun removeHistory(query: String) {
+        viewModelScope.launch { datastoreRepository.removeSearchHistory(query) }
+    }
+
+    fun clearHistory() {
+        viewModelScope.launch { datastoreRepository.clearSearchHistory() }
     }
 
     private fun observeLoginState() {
@@ -50,6 +63,7 @@ class SearchViewModel(application: Application) : AndroidViewModel(application) 
                 return@launch
             }
 
+            datastoreRepository.addSearchHistory(_uiState.value.search)
             songRepository.search(_uiState.value.search).collect { apiResult ->
                 _uiState.update {
                     _uiState.value.copy(

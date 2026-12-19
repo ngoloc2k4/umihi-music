@@ -60,6 +60,42 @@ class DatastoreRepository(private val context: Context) {
         val THEME_MODE = stringPreferencesKey(Constants.Datastore.THEME_MODE_KEY)
         val DOWNLOAD_LOCATION = stringPreferencesKey(Constants.Datastore.DOWNLOAD_LOCATION)
         val PLAYLIST_DISPLAY = stringPreferencesKey(Constants.Datastore.PLAYLIST_DISPLAY)
+        val SEARCH_HISTORY = stringPreferencesKey("search_history")
+    }
+
+    /** Recent search queries, newest first, capped at 20. */
+    val searchHistory: Flow<List<String>> = context.dataStore.data.map {
+        it[PreferenceKeys.SEARCH_HISTORY]
+            ?.split("\n")
+            ?.filter { query -> query.isNotBlank() }
+            ?: emptyList()
+    }
+
+    suspend fun addSearchHistory(query: String) {
+        val trimmed = query.trim()
+        if (trimmed.isBlank()) return
+        context.dataStore.edit { prefs ->
+            val current = prefs[PreferenceKeys.SEARCH_HISTORY]
+                ?.split("\n")
+                ?.filter { it.isNotBlank() && !it.equals(trimmed, ignoreCase = true) }
+                ?: emptyList()
+            prefs[PreferenceKeys.SEARCH_HISTORY] =
+                (listOf(trimmed) + current).take(20).joinToString("\n")
+        }
+    }
+
+    suspend fun removeSearchHistory(query: String) {
+        context.dataStore.edit { prefs ->
+            val current = prefs[PreferenceKeys.SEARCH_HISTORY]
+                ?.split("\n")
+                ?.filter { it.isNotBlank() && it != query }
+                ?: emptyList()
+            prefs[PreferenceKeys.SEARCH_HISTORY] = current.joinToString("\n")
+        }
+    }
+
+    suspend fun clearSearchHistory() {
+        context.dataStore.edit { it.remove(PreferenceKeys.SEARCH_HISTORY) }
     }
 
     suspend fun <T> save(key: Preferences.Key<T>, value: T) {
